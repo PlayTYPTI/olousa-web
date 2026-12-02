@@ -765,7 +765,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
     </div>
     <div class="sc">
       <div class="scv">
-        <img id="strip-dv" src="https://typti.com/images/shop/blue-racket.webp" alt="OLO da Vinci" loading="lazy" decoding="async">
+        <img id="strip-dv" src="https://typti.com/images/shop/blue-racket.webp" alt="OLO da Vinci racquet" loading="lazy" decoding="async">
         <div class="scd-wrap">
           <div class="scd on" style="background:#0747A1" data-ph="https://typti.com/images/shop/blue-racket.webp"></div>
           <div class="scd" style="background:#2D7A4F" data-ph="https://typti.com/images/shop/green-racket.webp"></div>
@@ -1041,6 +1041,9 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
             <div class="acs"><div class="acs-l">Surface</div><div class="acs-v">Channeled</div></div>
             <div class="acs"><div class="acs-l">Type</div><div class="acs-v">Official TYPTI</div></div>
           </div>
+          <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:16px;">
+            <span id="ball-price" style="font-family:var(--fd);font-size:32px;font-weight:300;color:var(--k);transition:opacity .18s;">$14.99</span>
+          </div>
           <button class="btn br" onclick="addBallsToCart()">Add to Cart</button>
         </div>
       </div>
@@ -1216,7 +1219,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
     </div>
     <div class="rr">
       <div class="ty-rl">Official Equipment of TYPTI</div>
-      <img src="https://typti.com/images/shop/blue-racket.webp" alt="OLO at TYPTI.com" class="ty-ri" loading="lazy" decoding="async">
+      <img src="https://typti.com/images/shop/blue-racket.webp" alt="OLO da Vinci Blue racquet" class="ty-ri" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -1273,6 +1276,28 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
           OLO Ambassadors receive exclusive discounts on all equipment, plus early access to new colorways and the upcoming Monet racket. Apply with your email in the <a href="#ambassadors">Ambassadors section</a> — we'll reach out with details once your application is reviewed.
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER EMAIL -->
+<section style="background:var(--k);border-top:1px solid rgba(255,255,255,.07);padding:40px clamp(20px,4vw,56px);">
+  <div style="max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:200px;">
+      <div style="font-family:var(--fu);font-size:8.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--r);margin-bottom:8px;">Stay in the Loop</div>
+      <p style="font-family:var(--fd);font-size:clamp(18px,2vw,24px);font-weight:300;color:var(--w);line-height:1.3;">New rackets. Launches. Ambassador news.</p>
+    </div>
+    <div style="flex:1;min-width:260px;" id="ft-email-wrap">
+      <div style="display:flex;gap:0;" id="ft-email-form">
+        <input type="email" id="ft-email-inp" placeholder="Your email address"
+          style="flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-right:none;padding:13px 16px;font-family:var(--fu);font-size:12px;color:var(--w);outline:none;"
+          aria-label="Email address for OLO updates">
+        <button onclick="submitFtEmail()" id="ft-email-btn"
+          style="background:var(--r);border:none;color:#fff;padding:13px 22px;font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .2s;"
+          onmouseover="this.style.background='#9A1822'" onmouseout="this.style.background='var(--r)'">Subscribe</button>
+      </div>
+      <div id="ft-email-ok" style="display:none;font-family:var(--fu);font-size:11px;font-weight:400;color:rgba(255,255,255,.55);padding:13px 0;">✓ You're on the list.</div>
     </div>
   </div>
 </section>
@@ -1504,10 +1529,17 @@ document.querySelectorAll('.sw').forEach(sw => {
 });
 
 /* ---- Ball pack selector ---- */
+const _ballPrices = {'3':'$14.99','6':'$27.99','12':'$49.99','24':'$89.99'};
 document.querySelectorAll('.pk').forEach(pk => {
   pk.addEventListener('click', () => {
     document.querySelectorAll('.pk').forEach(p => p.classList.remove('on'));
     pk.classList.add('on');
+    const val = pk.querySelector('input').value;
+    const priceEl = document.getElementById('ball-price');
+    if(priceEl) {
+      priceEl.style.opacity = '0';
+      setTimeout(() => { priceEl.textContent = _ballPrices[val] || '$14.99'; priceEl.style.opacity = '1'; }, 100);
+    }
   });
 });
 
@@ -1647,6 +1679,7 @@ function renderCart() {
   const totalCents= cart.reduce((s, i) => s + i.price * i.qty, 0);
   countEl.textContent = totalQty;
   btn.classList.toggle('has-items', totalQty > 0);
+  btn.setAttribute('aria-label', totalQty > 0 ? `Open cart, ${totalQty} item${totalQty !== 1 ? 's' : ''}` : 'Open cart');
   totalEl.textContent = '$' + (totalCents / 100).toFixed(2);
   if(cart.length === 0) {
     container.innerHTML = '<div class="cd-empty">Your cart is empty.</div>';
@@ -1673,6 +1706,7 @@ function openCart() {
   document.getElementById('cart-drawer').classList.add('on');
   document.getElementById('cart-ov').classList.add('on');
   document.body.style.overflow = 'hidden';
+  setTimeout(() => { const c = document.querySelector('.cd-close'); if(c) c.focus(); }, 50);
 }
 
 function closeCart() {
@@ -1688,6 +1722,26 @@ function showFlash(name) {
   el.classList.add('on');
   clearTimeout(_flashTimer);
   _flashTimer = setTimeout(() => el.classList.remove('on'), 2500);
+}
+
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeCart(); });
+
+async function submitFtEmail() {
+  const email = document.getElementById('ft-email-inp').value.trim();
+  if(!email || !email.includes('@')) {
+    document.getElementById('ft-email-inp').style.borderColor = 'var(--r)';
+    return;
+  }
+  document.getElementById('ft-email-btn').disabled = true;
+  try {
+    await fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, type: 'general' }),
+    });
+  } catch(_) {}
+  document.getElementById('ft-email-form').style.display = 'none';
+  document.getElementById('ft-email-ok').style.display = 'block';
 }
 
 async function startCheckout() {
@@ -1735,5 +1789,6 @@ function toggleFaq(btn) {
   }
 }
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
