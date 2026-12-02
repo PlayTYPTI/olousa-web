@@ -11,6 +11,11 @@
 <meta property="og:url" content="https://olousa.com">
 <meta property="og:title" content="OLO — Premium TYPTI Equipment">
 <meta property="og:description" content="Named after the masters. Built for those who play like one.">
+<meta property="og:image" content="https://typti.com/images/shop/blue-racket.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OLO — Premium TYPTI Equipment">
+<meta name="twitter:description" content="Named after the masters. Built for those who play like one.">
+<meta name="twitter:image" content="https://typti.com/images/shop/blue-racket.webp">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23090909'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23C0202B'>O</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,7 +265,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(9,9,9,.96);b
 .rn-stage{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;min-height:80vh;align-items:stretch;}
 @media(max-width:880px){.rn-stage{grid-template-columns:1fr;}}
 .rn-vis{background:#0E0E0E;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;min-height:480px;}
-.rn-vis::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(43,94,167,.09) 0%,transparent 65%),radial-gradient(ellipse 40% 50% at 50% 50%,rgba(192,32,43,.04) 0%,transparent 50%);pointer-events:none;}
+.rn-vis::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 48%,rgba(192,32,43,.13) 0%,transparent 60%),radial-gradient(ellipse 85% 70% at 50% 50%,rgba(43,94,167,.06) 0%,transparent 70%);pointer-events:none;}
 .rn-vis::after{content:'Renoir';position:absolute;bottom:-8%;left:50%;transform:translateX(-50%);font-family:var(--fd);font-size:clamp(80px,16vw,220px);font-weight:300;letter-spacing:.08em;color:rgba(255,255,255,.025);line-height:1;white-space:nowrap;pointer-events:none;user-select:none;}
 #rnph{height:min(460px,70vh);width:auto;object-fit:contain;position:relative;z-index:1;transition:transform .65s var(--e);}
 .rn-vis:hover #rnph{transform:scale(1.04) rotate(-2deg);}
@@ -457,12 +462,12 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 
 /* ---- CART ---- */
 #cart-btn{position:fixed;bottom:24px;left:24px;background:var(--k);border:1px solid var(--s);color:#fff;padding:11px 18px;font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:9px;z-index:200;transition:border-color .2s,background .2s;opacity:0;pointer-events:none;}
-#cart-btn.show{opacity:1;pointer-events:auto;}
+#cart-btn.has-items{opacity:1;pointer-events:auto;}
 #cart-btn:hover{background:var(--p);border-color:rgba(255,255,255,.18);}
 #cart-count{background:var(--r);color:#fff;font-size:9px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1;}
 
 #cart-drawer{position:fixed;top:0;right:0;width:min(420px,100vw);height:100vh;background:var(--g);border-left:1px solid var(--s);z-index:600;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s var(--e);}
-#cart-drawer.open{transform:none;}
+#cart-drawer.on{transform:none;}
 .cd-head{padding:22px 24px;border-bottom:1px solid var(--s);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
 .cd-title{font-family:var(--fd);font-size:28px;font-weight:300;color:#fff;}
 .cd-close{color:var(--d);font-size:22px;padding:6px;line-height:1;transition:color .2s;}
@@ -473,7 +478,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 .ci-img{width:56px;height:56px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
 .ci-img img{width:44px;height:44px;object-fit:contain;}
 .ci-info{flex:1;min-width:0;}
-.ci-name{font-family:var(--fd);font-size:18px;font-weight:300;color:#fff;line-height:1.1;margin-bottom:2px;}
+.ci-nm{font-family:var(--fd);font-size:18px;font-weight:300;color:#fff;line-height:1.1;margin-bottom:2px;}
 .ci-sub{font-family:var(--fu);font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--d);}
 .ci-pr{font-family:var(--fd);font-size:16px;font-weight:300;color:var(--r);flex-shrink:0;}
 .ci-qty{display:flex;align-items:center;gap:0;margin-top:8px;}
@@ -492,11 +497,18 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 .cd-note{font-family:var(--fu);font-size:9.5px;font-weight:300;color:var(--d);text-align:center;margin-top:12px;line-height:1.6;}
 .cd-note a{color:rgba(255,255,255,.32);border-bottom:1px solid rgba(255,255,255,.12);}
 #cart-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:599;opacity:0;pointer-events:none;transition:opacity .35s;backdrop-filter:blur(4px);}
-#cart-ov.show{opacity:1;pointer-events:auto;}
+#cart-ov.on{opacity:1;pointer-events:auto;}
 
 /* ---- Add-to-cart flash ---- */
 .atc-flash{position:fixed;top:calc(var(--nh) + 12px);right:20px;background:var(--g);border:1px solid rgba(255,255,255,.12);padding:12px 18px;font-family:var(--fu);font-size:9.5px;font-weight:600;letter-spacing:.12em;color:#fff;z-index:400;transform:translateY(-8px);opacity:0;transition:all .3s var(--e);pointer-events:none;}
-.atc-flash.show{opacity:1;transform:none;}
+.atc-flash.on{opacity:1;transform:none;}
+
+/* ---- Trust bar ---- */
+.trust-bar{background:var(--g);border-top:1px solid var(--s);border-bottom:1px solid var(--s);padding:14px 0;overflow:hidden;}
+.tb-inner{display:flex;gap:0;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 36px;padding:0 24px;}
+.tbi{display:flex;align-items:center;gap:8px;font-family:var(--fu);font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,250,248,.35);white-space:nowrap;padding:4px 0;}
+.tbi-ic{color:var(--r);font-size:8px;}
+@media(max-width:600px){.tb-inner{gap:8px 24px;}.tbi{font-size:8px;}}
 </style>
 </head>
 <body>
@@ -569,8 +581,8 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
       <div class="hrule"></div>
       <p class="hp">Named after the masters. The da Vinci. The Renoir. The Monet — coming soon. Three rackets. One standard of precision, feel, and artistry.</p>
       <div class="hacts">
-        <a href="#collection" class="btn br">Shop the Collection</a>
-        <a href="#compare" class="btn bw">Compare Rackets</a>
+        <button class="btn br" onclick="addDaVinciToCart()">Add to Cart — $199.99</button>
+        <a href="#collection" class="btn bw">Explore Collection</a>
       </div>
       <div class="hrackets">
         <div class="hracket-item" onclick="location.href='#davinci'">
@@ -617,6 +629,16 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 </section>
 
 <!-- TICKER -->
+<!-- TRUST BADGES -->
+<div class="trust-bar" aria-label="Why OLO">
+  <div class="tb-inner">
+    <div class="tbi"><span class="tbi-ic">✦</span><span>Free shipping on orders over $200</span></div>
+    <div class="tbi"><span class="tbi-ic">✦</span><span>Official TYPTI equipment</span></div>
+    <div class="tbi"><span class="tbi-ic">✦</span><span>Secure checkout via Square</span></div>
+    <div class="tbi"><span class="tbi-ic">✦</span><span>Ships from TYPTI warehouse</span></div>
+  </div>
+</div>
+
 <div class="ticker" aria-hidden="true" role="presentation">
   <div class="ticker-track">
     <span class="ti">The da Vinci</span><span class="ts">·</span>
@@ -1512,7 +1534,7 @@ function renderCart() {
   }
   container.innerHTML = cart.map(item => `
     <div class="ci">
-      <img class="ci-img" src="${item.img}" alt="${item.name}" onerror="this.style.display='none'">
+      <div class="ci-img"><img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'"></div>
       <div class="ci-info">
         <div class="ci-nm">${item.name}${item.variant ? ' — ' + item.variant : ''}</div>
         <div class="ci-pr">$${(item.price / 100).toFixed(2)}</div>
