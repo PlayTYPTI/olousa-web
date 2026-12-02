@@ -1,9 +1,16 @@
-export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).end();
+const ALLOWED_ORIGINS = ['https://olousa.com', 'https://www.olousa.com'];
 
-  res.setHeader('Access-Control-Allow-Origin', 'https://olousa.com');
-  res.setHeader('Access-Control-Allow-Methods', 'POST');
+export default async function handler(req, res) {
+  const origin = req.headers.origin || '';
+  const allowedOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
+
+  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Vary', 'Origin');
+
+  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method !== 'POST') return res.status(405).end();
 
   const { email, type = 'general', note = '' } = req.body || {};
 
@@ -11,7 +18,6 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Valid email required' });
   }
 
-  // Forward via Resend if key is set, otherwise log
   if (process.env.RESEND_API_KEY) {
     try {
       const subjects = {

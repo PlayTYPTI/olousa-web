@@ -8,6 +8,8 @@ const client = new Client({
     : Environment.Sandbox,
 });
 
+const ALLOWED_ORIGINS = ['https://olousa.com', 'https://www.olousa.com'];
+
 // Product catalog — prices in cents
 const PRODUCTS = {
   'da-vinci':  { name: 'OLO da Vinci Racquet', price: 19999, category: 'Racquet' },
@@ -20,16 +22,24 @@ const PRODUCTS = {
 };
 
 export default async function handler(req, res) {
+  const origin = req.headers.origin || '';
+  const allowedOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
+
+  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Vary', 'Origin');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  res.setHeader('Access-Control-Allow-Origin', 'https://olousa.com');
-  res.setHeader('Access-Control-Allow-Methods', 'POST');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-
   try {
-    const { items, variant } = req.body;
+    const { items } = req.body;
 
     if (!items || !Array.isArray(items) || items.length === 0) {
       return res.status(400).json({ error: 'Cart is empty' });
@@ -48,7 +58,7 @@ export default async function handler(req, res) {
       };
     });
 
-    const origin = req.headers.origin || 'https://olousa.com';
+    const redirectOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
 
     const { result } = await client.checkoutApi.createPaymentLink({
       idempotencyKey: randomUUID(),
@@ -57,7 +67,7 @@ export default async function handler(req, res) {
         lineItems,
       },
       checkoutOptions: {
-        redirectUrl: `${origin}/success`,
+        redirectUrl: `${redirectOrigin}/success`,
         askForShippingAddress: true,
         merchantSupportEmail: 'info@typti.com',
       },
