@@ -49,9 +49,9 @@
 #spb { position:fixed; top:0; left:0; height:2px; background:var(--r); z-index:9999; width:0%; transition:width .1s linear; pointer-events:none; }
 
 /* ---- Preloader ---- */
-#pl { position:fixed; inset:0; background:var(--k); z-index:10000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; transition:opacity .5s var(--e), visibility .5s; }
-#pl.out { opacity:0; visibility:hidden; }
-.pl-olo { font-family:var(--fd); font-size:clamp(52px,8vw,88px); font-weight:300; letter-spacing:.38em; color:#fff; line-height:1; }
+#pl { position:fixed; inset:0; background:var(--k); z-index:10000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; transition:opacity .5s var(--e), visibility .5s, transform .5s var(--e); }
+#pl.out { opacity:0; visibility:hidden; transform:scale(.92); }
+.pl-olo { font-family:var(--fd); font-size:clamp(52px,8vw,88px); font-weight:300; letter-spacing:.38em; color:var(--r); line-height:1; }
 .pl-bar-wrap { width:120px; height:1px; background:rgba(255,255,255,.12); position:relative; overflow:hidden; }
 .pl-bar { position:absolute; inset:0; background:var(--r); transform:scaleX(0); transform-origin:left; animation:plbar 1.2s var(--e) forwards; }
 @keyframes plbar { to { transform:scaleX(1); } }
@@ -207,7 +207,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(9,9,9,.96);b
 .strip::-webkit-scrollbar-track{background:var(--p);}
 .strip::-webkit-scrollbar-thumb{background:var(--r);}
 .sc{flex:0 0 290px;background:var(--p);border:1px solid var(--s);scroll-snap-align:start;display:flex;flex-direction:column;transition:border-color .3s,transform .3s;position:relative;}
-.sc:hover{border-color:rgba(192,32,43,.35);transform:translateY(-4px);}
+.sc:hover{border-color:rgba(192,32,43,.35);transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.45);}
 .sc.feat{flex:0 0 360px;}
 .scv{height:260px;background:rgba(255,255,255,.025);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
 .scv img{height:220px;width:auto;object-fit:contain;transition:transform .45s var(--e);}
@@ -385,6 +385,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(9,9,9,.96);b
 .amsbm{background:var(--r);color:#fff;padding:13px 18px;font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:background .2s;flex-shrink:0;}
 .amsbm:hover{background:var(--rd);}
 @media(max-width:460px){.amrow{flex-direction:column;}.aminp{border-right:1px solid var(--s);border-bottom:none;}.amsbm{width:100%;}}
+.am-note{display:block;width:100%;max-width:460px;margin-top:10px;resize:vertical;min-height:60px;}
 .amfine{font-family:var(--fu);font-size:10px;font-weight:300;font-style:italic;color:var(--d);margin-top:10px;}
 
 /* ---- STANDARD ---- */
@@ -1010,7 +1011,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
             <div class="acs"><div class="acs-l">Carry</div><div class="acs-v">Backpack + tote</div></div>
           </div>
           <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:16px;">
-            <span style="font-family:var(--fd);font-size:32px;font-weight:300;color:var(--k);">$89.99</span>
+            <span style="font-family:var(--fd);font-size:32px;font-weight:300;color:var(--w);">$89.99</span>
           </div>
           <button class="btn br" onclick="addToCart('bag','TYPTI Racquet Bag',8999,'https://typti.com/images/shop/racquet-bag.webp')">Add to Cart</button>
         </div>
@@ -1093,6 +1094,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
         <input class="aminp" type="email" placeholder="Your email address" id="amEmail" aria-label="Email address">
         <button class="amsbm" id="amBtn" onclick="submitAmbassador()">Apply Now</button>
       </div>
+      <textarea class="aminp am-note" id="amNote" placeholder="Your TYPTI player name, club, or a note (optional)" aria-label="Player name or club" rows="2"></textarea>
       <p class="amfine">By submitting you agree to our <a href="https://www.typti.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
     </div>
   </div>
