@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OLO — Premium TYPTI Equipment</title>
+<meta name="description" content="OLO makes premium TYPTI rackets and equipment. The da Vinci. The Renoir. The Monet. Named after the masters. Built for those who play like one.">
+<meta name="theme-color" content="#090909">
+<link rel="canonical" href="https://olousa.com">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://olousa.com">
+<meta property="og:title" content="OLO — Premium TYPTI Equipment">
+<meta property="og:description" content="Named after the masters. Built for those who play like one.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23090909'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23C0202B'>O</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   OLO v5 — Design System
+   olousa.com
+================================================================ */
+:root {
+  --k: #090909;
+  --w: #FAFAF8;
+  --r: #C0202B;
+  --rd: #9A1822;
+  --b: #2B5EA7;
+  --g: #111111;
+  --p: #181818;
+  --s: rgba(255,255,255,.07);
+  --m: rgba(255,255,255,.48);
+  --d: rgba(255,255,255,.24);
+  --lm: rgba(9,9,9,.5);
+  --fd: 'Cormorant Garamond', Georgia, serif;
+  --fu: 'Jost', system-ui, sans-serif;
+  --e: cubic-bezier(.19,1,.22,1);
+  --max: 1360px;
+  --nh: 64px;
+  --dv-bg: #F8F6F3;
+}
+
+/* ---- Scroll progress ---- */
+#spb { position:fixed; top:0; left:0; height:2px; background:var(--r); z-index:9999; width:0%; transition:width .1s linear; pointer-events:none; }
+
+/* ---- Preloader ---- */
+#pl { position:fixed; inset:0; background:var(--k); z-index:10000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; transition:opacity .5s var(--e), visibility .5s; }
+#pl.out { opacity:0; visibility:hidden; }
+.pl-olo { font-family:var(--fd); font-size:clamp(52px,8vw,88px); font-weight:300; letter-spacing:.38em; color:#fff; line-height:1; }
+.pl-bar-wrap { width:120px; height:1px; background:rgba(255,255,255,.12); position:relative; overflow:hidden; }
+.pl-bar { position:absolute; inset:0; background:var(--r); transform:scaleX(0); transform-origin:left; animation:plbar 1.2s var(--e) forwards; }
+@keyframes plbar { to { transform:scaleX(1); } }
+
+/* ---- Scroll anims ---- */
+.ja .r   { opacity:0; transform:translateY(32px); transition:opacity .9s var(--e), transform .9s var(--e); }
+.ja .rl  { opacity:0; transform:translateX(-32px); transition:opacity .9s var(--e), transform .9s var(--e); }
+.ja .rr  { opacity:0; transform:translateX(32px);  transition:opacity .9s var(--e), transform .9s var(--e); }
+.ja .rs  { opacity:0; transform:scale(.96); transition:opacity 1s var(--e), transform 1s var(--e); }
+.ja .r.v,.ja .rl.v,.ja .rr.v,.ja .rs.v { opacity:1; transform:none; }
+.ja .st > * { opacity:0; transform:translateY(16px); transition:opacity .6s var(--e), transform .6s var(--e); }
+.ja .st.v > *:nth-child(1){transition-delay:0ms}
+.ja .st.v > *:nth-child(2){transition-delay:80ms}
+.ja .st.v > *:nth-child(3){transition-delay:160ms}
+.ja .st.v > *:nth-child(4){transition-delay:240ms}
+.ja .st.v > *:nth-child(5){transition-delay:320ms}
+.ja .st.v > * { opacity:1; transform:none; }
+@media(prefers-reduced-motion:reduce){.ja .r,.ja .rl,.ja .rr,.ja .rs,.ja .st>*{transition:none!important;opacity:1!important;transform:none!important;}}
+
+/* ---- Reset ---- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--fu);background:var(--k);color:var(--w);line-height:1.6;overflow-x:hidden;}
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button{cursor:pointer;background:none;border:none;font-family:inherit;}
+
+/* ---- Custom cursor ---- */
+@media(hover:hover){body,a,button,[tabindex]{cursor:none;}}
+#cur{position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.55);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .18s var(--e),height .18s var(--e),border-color .18s,background .18s;mix-blend-mode:difference;display:none;}
+@media(hover:hover){#cur{display:block;}}
+#cur.big{width:44px;height:44px;border-color:rgba(192,32,43,.75);background:rgba(192,32,43,.07);}
+
+/* ---- Full-screen mobile menu ---- */
+#mmenu{position:fixed;inset:0;background:var(--k);z-index:500;display:flex;flex-direction:column;justify-content:center;padding:clamp(32px,8vw,80px);transform:translateX(100%);transition:transform .55s var(--e);pointer-events:none;}
+#mmenu.on{transform:none;pointer-events:auto;}
+.mm-links{list-style:none;display:flex;flex-direction:column;gap:4px;margin-bottom:48px;}
+.mm-links a{font-family:var(--fd);font-size:clamp(38px,8vw,66px);font-weight:300;color:rgba(255,255,255,.85);line-height:1.1;transition:color .2s;}
+.mm-links a:hover{color:var(--r);}
+.mm-shop{display:inline-flex;align-items:center;gap:8px;font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:var(--r);padding:13px 24px;margin-bottom:40px;transition:background .2s;}
+.mm-shop:hover{background:var(--rd);}
+.mm-foot{font-family:var(--fu);font-size:9px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.22);}
+
+/* ---- Utilities ---- */
+.skip{position:absolute;top:-100px;left:0;background:var(--r);color:#fff;padding:10px 20px;font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;z-index:9999;transition:top .2s;}
+.skip:focus{top:0;}
+#stb{position:fixed;bottom:24px;right:24px;width:38px;height:38px;background:var(--r);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;z-index:100;}
+#stb.v{opacity:1;pointer-events:auto;}
+#stb:hover{background:var(--rd);}
+.g{max-width:var(--max);margin:0 auto;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px);}
+.ey{display:block;font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:var(--r);margin-bottom:14px;}
+.ey-d{color:rgba(255,255,255,.3);}
+.btn{display:inline-flex;align-items:center;gap:5px;font-family:var(--fu);font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:13px 26px;transition:background .2s,color .2s,border-color .2s;white-space:nowrap;}
+.br{background:var(--r);color:#fff;}.br:hover{background:var(--rd);}
+.bw{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);}.bw:hover{background:#fff;color:var(--k);}
+.bk{background:transparent;color:var(--k);border:1px solid rgba(9,9,9,.18);}.bk:hover{background:var(--k);color:#fff;}
+.brg{background:transparent;color:var(--r);border:1px solid var(--r);}.brg:hover{background:var(--r);color:#fff;}
+
+/* ---- NAV ---- */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(9,9,9,.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--s);}
+.nw{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px);height:var(--nh);display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.nlogo{display:flex;flex-direction:column;line-height:1;text-decoration:none;gap:1px;}
+.nlt{font-family:var(--fd);font-size:24px;font-weight:300;letter-spacing:.3em;color:#fff;line-height:1;}
+.nls{font-family:var(--fu);font-size:7px;font-weight:700;letter-spacing:.44em;text-transform:uppercase;color:var(--r);}
+.nlinks{display:flex;align-items:center;gap:28px;list-style:none;}
+.nlinks a{font-family:var(--fu);font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--m);transition:color .2s;position:relative;padding-bottom:3px;}
+.nlinks a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--r);transform:scaleX(0);transition:transform .25s var(--e);}
+.nlinks a:hover,.nlinks a.on{color:#fff;}
+.nlinks a.on::after{transform:scaleX(1);}
+.nshop{font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--r);padding:9px 18px;transition:background .2s;flex-shrink:0;}
+.nshop:hover{background:var(--rd);}
+.nhm{display:none;flex-direction:column;gap:5px;padding:8px;z-index:600;position:relative;}
+.nhm span{display:block;width:22px;height:1.5px;background:#fff;transition:all .35s var(--e);}
+.nhm.on span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.nhm.on span:nth-child(2){opacity:0;transform:scaleX(0);}
+.nhm.on span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+@media(max-width:900px){.nlinks,.nshop{display:none;}.nhm{display:flex;}}
+
+/* ---- HERO ---- */
+#hero{min-height:100vh;background:var(--k);position:relative;overflow:hidden;display:flex;align-items:stretch;padding-top:var(--nh);}
+.hbg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;user-select:none;z-index:0;overflow:hidden;}
+.hbg span{font-family:var(--fd);font-size:clamp(200px,32vw,480px);font-weight:300;letter-spacing:.18em;color:rgba(192,32,43,.028);line-height:1;white-space:nowrap;}
+.hgrid{position:absolute;inset:0;z-index:0;pointer-events:none;}
+.hstage{position:relative;z-index:2;max-width:var(--max);margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:60px clamp(20px,4vw,56px);}
+@media(max-width:820px){.hstage{grid-template-columns:1fr;padding:48px clamp(20px,4vw,24px);}}
+.htxt{padding-right:40px;}
+@media(max-width:820px){.htxt{padding-right:0;text-align:center;}}
+.hey{font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:.44em;text-transform:uppercase;color:var(--r);display:flex;align-items:center;gap:14px;margin-bottom:30px;}
+@media(max-width:820px){.hey{justify-content:center;}}
+.hey::before{content:'';width:22px;height:1px;background:var(--r);}
+.hh{font-family:var(--fd);font-size:clamp(56px,9.5vw,132px);font-weight:300;line-height:.9;letter-spacing:-.025em;color:#fff;}
+.hh em{font-style:italic;color:var(--r);}
+.hrule{width:36px;height:1px;background:var(--r);margin:28px 0;}
+@media(max-width:820px){.hrule{margin:28px auto;}}
+.hp{font-family:var(--fu);font-size:13px;font-weight:300;line-height:1.9;color:var(--m);max-width:360px;margin-bottom:36px;}
+@media(max-width:820px){.hp{max-width:100%;margin-left:auto;margin-right:auto;}}
+.hacts{display:flex;gap:10px;flex-wrap:wrap;}
+@media(max-width:820px){.hacts{justify-content:center;}}
+.hrackets{margin-top:40px;border-top:1px solid var(--s);padding-top:0;display:flex;flex-direction:column;}
+.hracket-item{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--s);cursor:pointer;transition:opacity .2s;}
+.hracket-item:hover{opacity:.72;}
+.hri-name{font-family:var(--fd);font-size:22px;font-weight:300;color:#fff;}
+.hri-style{font-family:var(--fu);font-size:8.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--m);}
+.hri-status{font-family:var(--fu);font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;flex-shrink:0;}
+.stat-live{color:var(--r);border:1px solid rgba(192,32,43,.35);}
+.stat-soon{color:var(--d);border:1px solid rgba(255,255,255,.1);}
+.hvis{position:relative;height:calc(100vh - var(--nh) - 100px);display:flex;align-items:center;justify-content:center;}
+@media(max-width:820px){.hvis{height:280px;order:-1;margin-bottom:16px;}}
+#hph{height:min(560px,82vh);width:auto;object-fit:contain;transform:rotate(6deg);filter:drop-shadow(0 48px 96px rgba(0,0,0,.78)) drop-shadow(0 0 72px rgba(192,32,43,.08));transition:transform .7s var(--e);}
+.hvis:hover #hph{transform:rotate(4deg) scale(1.025);}
+.hcws{position:absolute;right:-4px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;align-items:center;}
+.hcw{width:19px;height:19px;border-radius:50%;outline:2px solid transparent;outline-offset:4px;transition:transform .2s,outline-color .2s;}
+.hcw.on{outline-color:rgba(255,255,255,.65);transform:scale(1.1);}
+.hcwl{font-family:var(--fu);font-size:7.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--d);writing-mode:vertical-rl;transform:rotate(180deg);margin-top:8px;}
+.hscroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;animation:scpls 2s ease-in-out infinite;}
+@keyframes scpls{0%,100%{opacity:.4;transform:translateX(-50%) translateY(0)}50%{opacity:.7;transform:translateX(-50%) translateY(5px)}}
+.hsl{width:1px;height:34px;background:linear-gradient(to bottom,transparent,rgba(192,32,43,.5));}
+.hst{font-family:var(--fu);font-size:7px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--d);}
+
+/* ---- TICKER ---- */
+.ticker{background:var(--r);overflow:hidden;}
+.ticker-track{display:flex;animation:tick 26s linear infinite;}
+.ticker-track:hover{animation-play-state:paused;}
+.ti{flex-shrink:0;font-family:var(--fu);font-size:8.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.85);padding:11px 20px;white-space:nowrap;}
+.ts{flex-shrink:0;font-family:var(--fd);font-size:16px;color:rgba(255,255,255,.4);padding:4px 0;align-self:center;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---- MANIFESTO ---- */
+#manifesto{background:var(--g);overflow:hidden;}
+.mf-in{max-width:var(--max);margin:0 auto;padding:80px clamp(20px,4vw,56px);display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:stretch;}
+@media(max-width:680px){.mf-in{grid-template-columns:1fr;gap:24px;}}
+.mf-bar{width:2px;background:var(--r);}
+.mfq{font-family:var(--fd);font-size:clamp(22px,3.6vw,48px);font-weight:300;font-style:italic;color:rgba(255,255,255,.5);line-height:1.4;margin-bottom:22px;}
+.mfq em{color:#fff;font-style:normal;}
+.mfa{display:flex;align-items:center;gap:16px;}
+.mfa-line{flex:1;height:1px;background:var(--s);}
+.mfa-txt{font-family:var(--fu);font-size:8.5px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--r);}
+
+/* ---- COLLECTION ---- */
+#collection{background:var(--k);padding:88px 0;}
+.ch{max-width:var(--max);margin:0 auto 44px;padding:0 clamp(20px,4vw,56px);display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.ch-title{font-family:var(--fd);font-size:clamp(32px,4.5vw,58px);font-weight:300;color:#fff;line-height:1.02;}
+.ch-hint{font-family:var(--fu);font-size:9px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--d);}
+.strip{display:flex;gap:2px;overflow-x:auto;padding:0 clamp(20px,4vw,56px) 20px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--r) var(--p);}
+.strip::-webkit-scrollbar{height:2px;}
+.strip::-webkit-scrollbar-track{background:var(--p);}
+.strip::-webkit-scrollbar-thumb{background:var(--r);}
+.sc{flex:0 0 290px;background:var(--p);border:1px solid var(--s);scroll-snap-align:start;display:flex;flex-direction:column;transition:border-color .3s,transform .3s;position:relative;}
+.sc:hover{border-color:rgba(192,32,43,.35);transform:translateY(-4px);}
+.sc.feat{flex:0 0 360px;}
+.scv{height:260px;background:rgba(255,255,255,.025);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.scv img{height:220px;width:auto;object-fit:contain;transition:transform .45s var(--e);}
+.sc:hover .scv img{transform:scale(1.07);}
+.scb-new{position:absolute;top:12px;left:12px;font-family:var(--fu);font-size:7.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:4px 10px;background:var(--r);color:#fff;}
+.scb-soon{position:absolute;top:12px;left:12px;font-family:var(--fu);font-size:7.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:4px 10px;background:transparent;color:rgba(192,32,43,.75);border:1px solid rgba(192,32,43,.35);}
+.scd-wrap{position:absolute;bottom:10px;right:10px;display:flex;gap:5px;}
+.scd{width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);cursor:pointer;transition:transform .15s;}
+.scd:hover,.scd.on{transform:scale(1.3);border-color:rgba(255,255,255,.85);}
+.scbody{padding:20px 22px 24px;flex:1;display:flex;flex-direction:column;}
+.sc-sty{font-family:var(--fu);font-size:8px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--r);margin-bottom:4px;}
+.sc-nm{font-family:var(--fd);font-size:28px;font-weight:300;color:#fff;margin-bottom:7px;line-height:1.05;}
+.sc-desc{font-family:var(--fu);font-size:11px;font-weight:300;line-height:1.75;color:var(--m);flex:1;margin-bottom:14px;}
+.sc-pr{font-family:var(--fd);font-size:22px;font-weight:300;color:#fff;}
+.sc-pr-na{font-family:var(--fd);font-size:18px;font-weight:300;color:rgba(255,255,255,.24);}
+.sc-foot{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:4px;flex-wrap:wrap;}
+
+/* ---- DA VINCI ---- */
+#davinci{background:var(--dv-bg);transition:background .6s ease;color:var(--k);padding:100px 0;}
+.dv-g{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+@media(max-width:880px){.dv-g{grid-template-columns:1fr;gap:52px;}}
+.dv-vis{position:sticky;top:calc(var(--nh) + 24px);}
+.dvf{background:#EEECE8;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;aspect-ratio:1;transition:background .5s;}
+#dvph{width:82%;height:auto;object-fit:contain;position:relative;z-index:1;transition:opacity .2s;}
+.dvswatches{display:flex;gap:9px;padding:18px 0 0;flex-wrap:wrap;}
+.sw{width:26px;height:26px;border-radius:50%;outline:2px solid transparent;outline-offset:5px;transition:transform .18s,outline-color .2s;cursor:pointer;}
+.sw.on{outline-color:rgba(9,9,9,.65);transform:scale(1.08);}
+.sw:hover{transform:scale(1.12);}
+.sw-nm{font-family:var(--fu);font-size:9px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(9,9,9,.38);margin-top:10px;}
+.dv-info .ey{color:rgba(9,9,9,.3);}
+.dvh{font-family:var(--fd);font-size:clamp(44px,6vw,78px);font-weight:300;color:var(--k);line-height:.95;margin-bottom:22px;letter-spacing:-.02em;}
+.artist-pull{font-family:var(--fd);font-size:clamp(15px,1.8vw,22px);font-style:italic;font-weight:300;color:rgba(192,32,43,.72);line-height:1.6;padding:18px 0 18px 20px;border-left:2px solid rgba(192,32,43,.2);margin:22px 0;}
+.dv-p{font-family:var(--fu);font-size:13px;font-weight:300;line-height:1.9;color:var(--lm);margin-bottom:14px;}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(9,9,9,.08);border:1px solid rgba(9,9,9,.08);margin:28px 0;}
+.sp{background:rgba(9,9,9,.025);padding:13px 15px;}
+.spl{font-family:var(--fu);font-size:7.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--r);margin-bottom:3px;}
+.spv{font-family:var(--fd);font-size:16px;font-weight:300;color:var(--k);}
+.price-blk{display:flex;align-items:baseline;gap:12px;margin:26px 0 6px;}
+.pnum{font-family:var(--fd);font-size:40px;font-weight:300;color:var(--k);line-height:1;}
+.pea{font-family:var(--fu);font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(9,9,9,.35);}
+.ptier{font-family:var(--fu);font-size:11px;font-weight:300;color:rgba(9,9,9,.45);margin-bottom:26px;line-height:1.65;}
+
+/* ---- PULL QUOTE ---- */
+#pullquote{background:#0D0D0D;padding:0;overflow:hidden;position:relative;}
+.pq-inner{max-width:var(--max);margin:0 auto;padding:88px clamp(20px,4vw,56px);display:flex;align-items:center;gap:clamp(32px,6vw,80px);}
+@media(max-width:680px){.pq-inner{flex-direction:column;gap:28px;}}
+.pq-num{font-family:var(--fd);font-size:clamp(100px,18vw,200px);font-weight:300;color:rgba(192,32,43,.06);line-height:1;flex-shrink:0;user-select:none;}
+.pq-text blockquote{font-family:var(--fd);font-size:clamp(22px,3.5vw,46px);font-weight:300;font-style:italic;color:rgba(255,255,255,.88);line-height:1.4;margin-bottom:20px;}
+.pq-attr{font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--r);}
+
+/* ---- RENOIR ---- */
+#renoir{background:var(--k);padding:0;overflow:hidden;}
+.rn-stage{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;min-height:80vh;align-items:stretch;}
+@media(max-width:880px){.rn-stage{grid-template-columns:1fr;}}
+.rn-vis{background:var(--p);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;min-height:480px;}
+.rn-vis::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(43,94,167,.07) 0%,transparent 65%);pointer-events:none;}
+#rnph{height:min(460px,70vh);width:auto;object-fit:contain;position:relative;z-index:1;transition:transform .65s var(--e);}
+.rn-vis:hover #rnph{transform:scale(1.04) rotate(-2deg);}
+.rn-tag{position:absolute;top:24px;left:24px;font-family:var(--fu);font-size:7.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;background:var(--r);color:#fff;padding:5px 12px;z-index:2;}
+.rn-info{padding:72px clamp(28px,4vw,64px);display:flex;flex-direction:column;justify-content:center;}
+.rnh{font-family:var(--fd);font-size:clamp(44px,6vw,78px);font-weight:300;color:#fff;line-height:.95;margin-bottom:6px;letter-spacing:-.02em;}
+.rnh-sub{font-family:var(--fd);font-size:clamp(18px,2.5vw,30px);font-style:italic;font-weight:300;color:rgba(255,255,255,.28);margin-bottom:28px;}
+.rn-p{font-family:var(--fu);font-size:13px;font-weight:300;line-height:1.88;color:var(--m);margin-bottom:14px;}
+.rn-specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--s);border:1px solid var(--s);margin:28px 0;}
+.rsp{background:rgba(255,255,255,.025);padding:12px 14px;}
+.rspl{font-family:var(--fu);font-size:7.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--r);margin-bottom:3px;}
+.rspv{font-family:var(--fd);font-size:15px;font-weight:300;color:#fff;}
+.rn-pr{font-family:var(--fd);font-size:40px;font-weight:300;color:#fff;margin:26px 0 6px;line-height:1;}
+.rn-tier{font-family:var(--fu);font-size:11px;font-weight:300;color:var(--m);margin-bottom:26px;line-height:1.65;}
+.rn-acts{display:flex;gap:10px;flex-wrap:wrap;}
+
+/* ---- MONET ---- */
+#monet{background:#0B0B0B;padding:0;position:relative;overflow:hidden;}
+.mn-ghost{position:absolute;bottom:-5%;left:50%;transform:translateX(-50%);font-family:var(--fd);font-size:clamp(100px,22vw,320px);font-weight:300;letter-spacing:.1em;color:rgba(192,32,43,.045);line-height:1;white-space:nowrap;user-select:none;pointer-events:none;}
+.mn-in{position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:88px clamp(20px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;min-height:60vh;}
+@media(max-width:820px){.mn-in{grid-template-columns:1fr;gap:32px;min-height:auto;padding:72px clamp(20px,4vw,24px);}}
+.mn-ey{font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:.44em;text-transform:uppercase;color:rgba(192,32,43,.7);margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.mn-ey::before{content:'';width:20px;height:1px;background:rgba(192,32,43,.5);}
+.mnh{font-family:var(--fd);font-size:clamp(50px,8vw,110px);font-weight:300;line-height:.93;letter-spacing:-.025em;color:rgba(255,255,255,.85);}
+.mnh em{font-style:italic;color:rgba(192,32,43,.7);}
+.mn-rule{width:36px;height:1px;background:rgba(192,32,43,.4);margin:28px 0;}
+.mn-p{font-family:var(--fu);font-size:13px;font-weight:300;line-height:1.9;color:rgba(255,255,255,.4);max-width:380px;margin-bottom:32px;}
+.mn-specs-teaser{display:flex;flex-wrap:wrap;gap:1px;background:rgba(192,32,43,.1);border:1px solid rgba(192,32,43,.1);margin-bottom:32px;}
+.mnt{padding:14px 18px;background:rgba(0,0,0,.4);}
+.mntl{font-family:var(--fu);font-size:7.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:rgba(192,32,43,.55);margin-bottom:3px;}
+.mntv{font-family:var(--fd);font-size:16px;font-weight:300;color:rgba(255,255,255,.55);}
+.mn-vis{display:flex;align-items:center;justify-content:center;}
+.mn-circle{width:min(260px,65vw);height:min(260px,65vw);border-radius:50%;border:1px solid rgba(192,32,43,.2);display:flex;align-items:center;justify-content:center;position:relative;animation:rotcirc 20s linear infinite;}
+@keyframes rotcirc{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.mn-circle-txt{font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:rgba(192,32,43,.5);position:absolute;animation:rotcirc 20s linear infinite reverse;}
+.mn-circle-inner{display:flex;flex-direction:column;align-items:center;gap:4px;animation:rotcirc 20s linear infinite reverse;}
+.mn-ci-num{font-family:var(--fd);font-size:clamp(50px,8vw,88px);font-weight:300;color:rgba(255,255,255,.12);line-height:1;}
+.mn-ci-lbl{font-family:var(--fu);font-size:8px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:rgba(192,32,43,.5);}
+
+/* ---- COMPARE ---- */
+#compare{background:var(--g);padding:88px 0;}
+.cmp-in{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px);}
+.cmp-hd{margin-bottom:52px;}
+.cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+@media(max-width:760px){.cmp-grid{grid-template-columns:1fr;gap:12px;}}
+.cp{padding:36px 28px;border:1px solid var(--s);display:flex;flex-direction:column;gap:11px;transition:background .3s;position:relative;}
+.cp:hover{background:rgba(255,255,255,.02);}
+.cp-num{position:absolute;top:20px;right:20px;font-family:var(--fd);font-size:52px;font-weight:300;color:rgba(255,255,255,.04);line-height:1;user-select:none;}
+.cp-sty{font-family:var(--fu);font-size:8.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;}
+.cp-nm{font-family:var(--fd);font-size:clamp(28px,3.5vw,46px);font-weight:300;color:#fff;}
+.cp-desc{font-family:var(--fu);font-size:11.5px;font-weight:300;line-height:1.78;color:var(--m);}
+.cp-attrs{display:flex;flex-direction:column;border-top:1px solid var(--s);padding-top:4px;}
+.cpa{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.cpa-l{font-family:var(--fu);font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.24);}
+.cpa-v{font-family:var(--fd);font-size:14px;font-weight:300;color:#fff;}
+.cp.red{border-top:2px solid var(--r);}.cp.red .cp-sty{color:var(--r);}
+.cp.blu{border-top:2px solid var(--b);}.cp.blu .cp-sty{color:#6BA3D6;}
+.cp.dim{border-top:2px solid rgba(192,32,43,.3);opacity:.68;}.cp.dim .cp-sty{color:rgba(192,32,43,.55);}.cp.dim .cp-nm{color:rgba(255,255,255,.65);}
+
+/* ---- ACCESSORIES ---- */
+#accessories{background:var(--w);color:var(--k);padding:100px 0;}
+.acc-g{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px);}
+.acc-hd{margin-bottom:52px;}
+.acc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+@media(max-width:680px){.acc-grid{grid-template-columns:1fr;gap:14px;}}
+.ac{background:#F3F1EE;border:1px solid rgba(9,9,9,.07);display:flex;flex-direction:column;transition:border-color .3s,transform .3s;}
+.ac:hover{border-color:rgba(192,32,43,.2);transform:translateY(-4px);}
+.acv{height:260px;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;}
+.acv img{height:200px;width:auto;object-fit:contain;transition:transform .4s var(--e);}
+.ac:hover .acv img{transform:scale(1.06);}
+.acb{padding:22px 26px 26px;flex:1;display:flex;flex-direction:column;}
+.ac-sty{font-family:var(--fu);font-size:8px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--r);margin-bottom:4px;}
+.ac-nm{font-family:var(--fd);font-size:32px;font-weight:300;color:var(--k);margin-bottom:9px;}
+.ac-desc{font-family:var(--fu);font-size:12px;font-weight:300;line-height:1.78;color:var(--lm);flex:1;margin-bottom:16px;}
+.packs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:16px;}
+.pk{padding:11px 4px;border:1px solid rgba(9,9,9,.1);text-align:center;cursor:pointer;transition:border-color .2s,background .2s;}
+.pk:hover,.pk.on{border-color:var(--r);background:rgba(192,32,43,.04);}
+.pk-q{font-family:var(--fd);font-size:20px;font-weight:300;color:var(--k);display:block;line-height:1;}
+.pk-l{font-family:var(--fu);font-size:7px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(9,9,9,.35);display:block;}
+.pk-p{font-family:var(--fu);font-size:10px;font-weight:400;color:var(--r);display:block;margin-top:3px;}
+.ac-spec{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(9,9,9,.08);border:1px solid rgba(9,9,9,.08);margin-bottom:16px;}
+.acs{background:rgba(9,9,9,.025);padding:11px 14px;}
+.acs-l{font-family:var(--fu);font-size:7.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--r);margin-bottom:3px;}
+.acs-v{font-family:var(--fd);font-size:15px;font-weight:300;color:var(--k);}
+
+/* ---- AMBASSADOR ---- */
+#ambassadors{background:var(--k);padding:100px 0;}
+.am-g{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px);}
+.am-hd{max-width:600px;margin-bottom:60px;}
+.am-hd h2{font-family:var(--fd);font-size:clamp(36px,5vw,70px);font-weight:300;color:#fff;line-height:1.02;margin-bottom:16px;}
+.am-hd p{font-family:var(--fu);font-size:13px;font-weight:300;line-height:1.9;color:var(--m);}
+.exps{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--s);border:1px solid var(--s);margin-bottom:48px;}
+@media(max-width:580px){.exps{grid-template-columns:1fr;}}
+.ex{background:rgba(255,255,255,.02);padding:24px 22px;}
+.exl{font-family:var(--fu);font-size:8.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--r);margin-bottom:7px;}
+.ext{font-family:var(--fu);font-size:11.5px;font-weight:300;line-height:1.72;color:var(--m);}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--s);border:1px solid var(--s);margin-bottom:48px;}
+@media(max-width:680px){.perks{grid-template-columns:1fr;}}
+.pk-card{background:var(--g);padding:32px 26px;}
+.pkn{font-family:var(--fd);font-size:50px;font-weight:300;color:rgba(192,32,43,.18);line-height:1;margin-bottom:14px;}
+.pkt{font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-bottom:9px;}
+.pkp{font-family:var(--fu);font-size:11.5px;font-weight:300;line-height:1.75;color:var(--m);}
+.tier-wrap{overflow-x:auto;margin-bottom:16px;}
+.tier-tbl{width:100%;min-width:600px;border-collapse:collapse;}
+.tier-tbl th{font-family:var(--fu);font-size:7.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--r);padding:11px 16px;text-align:left;border-bottom:1px solid var(--s);}
+.tier-tbl td{padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.03);font-family:var(--fu);font-size:11.5px;font-weight:300;color:var(--m);white-space:nowrap;}
+.tnm{font-family:var(--fd);font-size:22px;font-weight:300;color:#fff!important;}
+.tpr{font-family:var(--fd);font-size:22px;font-weight:300;color:var(--r)!important;}
+.tck{color:var(--r)!important;font-size:14px;}
+.tno{color:rgba(255,255,255,.12)!important;}
+.am-form-hd{font-family:var(--fd);font-size:clamp(26px,3.5vw,42px);font-weight:300;color:#fff;margin-bottom:8px;}
+.am-form-p{font-family:var(--fu);font-size:12.5px;font-weight:300;color:var(--m);margin-bottom:24px;max-width:460px;line-height:1.72;}
+.amrow{display:flex;max-width:460px;}
+.aminp{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--s);border-right:none;padding:13px 15px;font-family:var(--fu);font-size:13px;font-weight:300;color:#fff;outline:none;transition:border-color .2s;min-width:0;}
+.aminp::placeholder{color:rgba(255,255,255,.2);}
+.aminp:focus{border-color:var(--r);}
+.amsbm{background:var(--r);color:#fff;padding:13px 18px;font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:background .2s;flex-shrink:0;}
+.amsbm:hover{background:var(--rd);}
+@media(max-width:460px){.amrow{flex-direction:column;}.aminp{border-right:1px solid var(--s);border-bottom:none;}.amsbm{width:100%;}}
+.amfine{font-family:var(--fu);font-size:10px;font-weight:300;font-style:italic;color:var(--d);margin-top:10px;}
+
+/* ---- STANDARD ---- */
+#standard{background:var(--g);padding:100px 0;}
+.std-g{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px);}
+.std-hd{margin-bottom:56px;}
+.std-hd h2{font-family:var(--fd);font-size:clamp(34px,5vw,66px);font-weight:300;color:#fff;margin-bottom:0;line-height:1.02;}
+.std-items{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--s);border:1px solid var(--s);}
+@media(max-width:780px){.std-items{grid-template-columns:repeat(2,1fr);}}
+.sti{background:rgba(255,255,255,.02);padding:34px 22px;}
+.sti-n{font-family:var(--fd);font-size:40px;font-weight:300;color:rgba(192,32,43,.16);line-height:1;margin-bottom:14px;}
+.sti-t{font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#fff;margin-bottom:8px;}
+.sti-p{font-family:var(--fu);font-size:11.5px;font-weight:300;line-height:1.72;color:var(--m);}
+.spec-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--s);border:1px solid var(--s);margin-top:2px;}
+@media(max-width:680px){.spec-nums{grid-template-columns:repeat(3,1fr);}}
+.snum{background:rgba(255,255,255,.02);padding:20px 10px;text-align:center;}
+.snum-v{font-family:var(--fd);font-size:clamp(22px,3.5vw,38px);font-weight:300;color:#fff;display:block;line-height:1;margin-bottom:4px;}
+.snum-l{font-family:var(--fu);font-size:7.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.26);}
+
+/* ---- TYPTI ---- */
+#typti{background:var(--k);padding:100px 0;}
+.ty-g{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+@media(max-width:880px){.ty-g{grid-template-columns:1fr;gap:52px;}}
+.ty-info .ey{color:rgba(255,120,0,.75);}
+.ty-h{font-family:var(--fd);font-size:clamp(36px,5vw,66px);font-weight:300;color:#fff;line-height:1.02;margin-bottom:20px;}
+.ty-p{font-family:var(--fu);font-size:13px;font-weight:300;line-height:1.9;color:var(--m);margin-bottom:14px;}
+.ty-links{display:flex;flex-direction:column;gap:7px;margin-top:26px;}
+.tyl{font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,120,0,.75);border-bottom:1px solid rgba(255,120,0,.2);padding-bottom:2px;display:inline;width:fit-content;transition:color .2s,border-color .2s;}
+.tyl:hover{color:rgba(255,120,0,1);border-color:rgba(255,120,0,.5);}
+.ty-rl{font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.22);border-bottom:1px solid var(--s);padding-bottom:12px;margin-bottom:22px;}
+.ty-ri{width:100%;max-width:480px;border:1px solid var(--s);}
+
+/* ---- FOOTER ---- */
+footer{background:var(--k);border-top:1px solid rgba(192,32,43,.1);padding:68px 0 0;}
+.ft-g{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px);display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:44px;margin-bottom:48px;}
+@media(max-width:980px){.ft-g{grid-template-columns:1fr 1fr 1fr;padding:0 24px;}}
+@media(max-width:580px){.ft-g{grid-template-columns:1fr 1fr;gap:28px;}}
+.ft-logo-txt{font-family:var(--fd);font-size:28px;font-weight:300;letter-spacing:.26em;color:#fff;line-height:1;}
+.ft-dom{font-family:var(--fu);font-size:7px;font-weight:700;letter-spacing:.44em;text-transform:uppercase;color:var(--r);margin-bottom:11px;display:block;}
+.ft-tl{font-family:var(--fu);font-size:11.5px;font-weight:300;color:var(--m);max-width:190px;line-height:1.65;margin-bottom:18px;}
+.ftsoc{display:flex;gap:5px;}
+.ftsa{font-family:var(--fu);font-size:8px;font-weight:700;letter-spacing:.2em;padding:7px 10px;color:rgba(255,255,255,.32);border:1px solid rgba(255,255,255,.1);transition:color .2s,border-color .2s;}
+.ftsa:hover{color:#fff;border-color:rgba(255,255,255,.3);}
+.ft-ct{font-family:var(--fu);font-size:8.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--r);display:block;margin-bottom:16px;}
+.ft-ls{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.ft-ls a{font-family:var(--fu);font-size:11px;font-weight:300;color:var(--m);transition:color .2s;}
+.ft-ls a:hover{color:#fff;}
+.ft-btm{max-width:var(--max);margin:0 auto;padding:20px clamp(20px,4vw,56px);border-top:1px solid rgba(255,255,255,.04);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+@media(max-width:680px){.ft-btm{flex-direction:column;align-items:flex-start;gap:10px;padding:20px 24px;}}
+.ft-copy{font-family:var(--fu);font-size:9.5px;font-weight:300;color:var(--d);}
+.ft-doms{display:flex;gap:12px;flex-wrap:wrap;}
+.ftd{font-family:var(--fu);font-size:8.5px;font-weight:400;letter-spacing:.08em;color:rgba(255,255,255,.12);transition:color .2s;}
+.ftd:hover{color:rgba(255,255,255,.32);}
+
+/* ---- MODAL ---- */
+.mlov{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(12px);}
+.mlov.on{display:flex;}
+.mlbox{background:var(--g);border:1px solid var(--s);max-width:420px;width:100%;padding:40px;position:relative;}
+.mlx{position:absolute;top:14px;right:14px;color:var(--d);font-size:20px;line-height:1;padding:8px;transition:color .2s;}
+.mlx:hover{color:#fff;}
+.ml-ey{font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--r);margin-bottom:13px;}
+.ml-ttl{font-family:var(--fd);font-size:34px;font-weight:300;color:#fff;line-height:1.1;margin-bottom:11px;}
+.ml-desc{font-family:var(--fu);font-size:12.5px;font-weight:300;color:var(--m);line-height:1.72;margin-bottom:22px;}
+.ml-inp{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--s);padding:13px 15px;font-family:var(--fu);font-size:13px;font-weight:300;color:#fff;outline:none;transition:border-color .2s;margin-bottom:8px;display:block;}
+.ml-inp::placeholder{color:rgba(255,255,255,.2);}
+.ml-inp:focus{border-color:var(--r);}
+.ml-sbm{width:100%;background:var(--r);color:#fff;border:none;padding:13px;font-family:var(--fu);font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .2s;}
+.ml-sbm:hover{background:var(--rd);}
+.ml-ok{display:none;text-align:center;padding:14px 0;}
+.ml-ok-m{font-family:var(--fd);font-size:58px;color:var(--r);line-height:1;margin-bottom:14px;display:block;}
+.ml-ok-t{font-family:var(--fd);font-size:28px;font-weight:300;color:#fff;margin-bottom:7px;}
+.ml-ok-s{font-family:var(--fu);font-size:11.5px;font-weight:300;color:var(--m);}
+</style>
+</head>
+<body>
+
+<!-- Scroll progress -->
+<div id="spb" aria-hidden="true"></div>
+
+<!-- Preloader -->
+<div id="pl" role="status" aria-label="Loading OLO">
+  <div class="pl-olo">OLO</div>
+  <div class="pl-bar-wrap"><div class="pl-bar"></div></div>
+</div>
+
+<!-- Custom cursor -->
+<div id="cur" aria-hidden="true"></div>
+
+<a href="#hero" class="skip">Skip to content</a>
+<button id="stb" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- Full-screen mobile menu -->
+<div id="mmenu" aria-hidden="true">
+  <ul class="mm-links">
+    <li><a href="#collection" onclick="closeMM()">Collection</a></li>
+    <li><a href="#davinci" onclick="closeMM()">da Vinci</a></li>
+    <li><a href="#renoir" onclick="closeMM()">Renoir</a></li>
+    <li><a href="#monet" onclick="closeMM()">Monet</a></li>
+    <li><a href="#ambassadors" onclick="closeMM()">Ambassadors</a></li>
+  </ul>
+  <a href="https://www.typti.com/shop" class="mm-shop" target="_blank" rel="noopener" onclick="closeMM()">Shop at TYPTI.com ↗</a>
+  <div class="mm-foot">olousa.com — Premium TYPTI Equipment</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nw">
+    <a href="#hero" class="nlogo" aria-label="OLO home">
+      <span class="nlt">OLO</span>
+      <span class="nls">olousa.com</span>
+    </a>
+    <ul class="nlinks">
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#davinci">da Vinci</a></li>
+      <li><a href="#renoir">Renoir</a></li>
+      <li><a href="#monet">Monet</a></li>
+      <li><a href="#ambassadors">Ambassadors</a></li>
+    </ul>
+    <a href="https://www.typti.com/shop" class="nshop" target="_blank" rel="noopener">Shop at TYPTI.com</a>
+    <button class="nhm" id="ham" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hbg" aria-hidden="true"><span>OLO</span></div>
+  <svg class="hgrid" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
+       style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;">
+    <line x1="0" y1="225" x2="1440" y2="225" stroke="rgba(192,32,43,0.045)" stroke-width="1"/>
+    <line x1="0" y1="450" x2="1440" y2="450" stroke="rgba(192,32,43,0.065)" stroke-width="1"/>
+    <line x1="0" y1="675" x2="1440" y2="675" stroke="rgba(192,32,43,0.045)" stroke-width="1"/>
+    <line x1="480" y1="0" x2="480" y2="900" stroke="rgba(192,32,43,0.03)" stroke-width="1"/>
+    <line x1="960" y1="0" x2="960" y2="900" stroke="rgba(192,32,43,0.03)" stroke-width="1"/>
+  </svg>
+
+  <div class="hstage">
+    <div class="htxt r">
+      <div class="hey">OLO Premium TYPTI Equipment</div>
+      <h1 class="hh">The Art<br>of <em>TYPTI.</em></h1>
+      <div class="hrule"></div>
+      <p class="hp">Named after the masters. The da Vinci. The Renoir. The Monet — coming soon. Three rackets. One standard of precision, feel, and artistry.</p>
+      <div class="hacts">
+        <a href="#collection" class="btn br">Shop the Collection</a>
+        <a href="#compare" class="btn bw">Compare Rackets</a>
+      </div>
+      <div class="hrackets">
+        <div class="hracket-item" onclick="location.href='#davinci'">
+          <div><div class="hri-name">da Vinci</div><div class="hri-style">The Groundstroker · 4 Colorways</div></div>
+          <span class="hri-status stat-live">In Stock</span>
+        </div>
+        <div class="hracket-item" onclick="location.href='#renoir'">
+          <div><div class="hri-name">Renoir</div><div class="hri-style">The All-Courter · Black</div></div>
+          <span class="hri-status stat-live">In Stock</span>
+        </div>
+        <div class="hracket-item" onclick="location.href='#monet'">
+          <div><div class="hri-name">Monet</div><div class="hri-style">The Net Specialist</div></div>
+          <span class="hri-status stat-soon">Coming Soon</span>
+        </div>
+      </div>
+    </div>
+    <div class="hvis">
+      <img src="https://typti.com/images/shop/blue-racket.webp"
+           id="hph" alt="OLO da Vinci — Blue" loading="eager">
+      <div class="hcws" role="group" aria-label="Preview a colorway">
+        <button class="hcw on" style="background:#0747A1"
+                data-src="https://typti.com/images/shop/blue-racket.webp"
+                data-nm="da Vinci Blue" aria-pressed="true" title="Blue"></button>
+        <button class="hcw" style="background:#2D7A4F"
+                data-src="https://typti.com/images/shop/green-racket.webp"
+                data-nm="da Vinci Green" aria-pressed="false" title="Green"></button>
+        <button class="hcw" style="background:#C0392B"
+                data-src="https://typti.com/images/shop/red-racket.webp"
+                data-nm="da Vinci Red" aria-pressed="false" title="Red"></button>
+        <button class="hcw" style="background:#D4587A"
+                data-src="https://typti.com/images/shop/pink-racket.webp"
+                data-nm="da Vinci Pink" aria-pressed="false" title="Pink"></button>
+        <button class="hcw" style="background:#181818;border:1px solid rgba(255,255,255,.25)"
+                data-src="https://typti.com/images/shop/black-racket.webp"
+                data-nm="Renoir Black" aria-pressed="false" title="Renoir Black"></button>
+        <div class="hcwl" id="hcwnm" aria-live="polite">da Vinci Blue</div>
+      </div>
+    </div>
+  </div>
+  <div class="hscroll" aria-hidden="true">
+    <span class="hst">Scroll</span>
+    <div class="hsl"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true" role="presentation">
+  <div class="ticker-track">
+    <span class="ti">The da Vinci</span><span class="ts">·</span>
+    <span class="ti">The Groundstroker</span><span class="ts">·</span>
+    <span class="ti">The Renoir</span><span class="ts">·</span>
+    <span class="ti">The All-Courter</span><span class="ts">·</span>
+    <span class="ti">The Monet</span><span class="ts">·</span>
+    <span class="ti">Coming Soon</span><span class="ts">·</span>
+    <span class="ti">OLO Premium Equipment</span><span class="ts">·</span>
+    <span class="ti">olousa.com</span><span class="ts">·</span>
+    <span class="ti">Named After the Masters</span><span class="ts">·</span>
+    <span class="ti">Built for TYPTI</span><span class="ts">·</span>
+    <span class="ti">The da Vinci</span><span class="ts">·</span>
+    <span class="ti">The Groundstroker</span><span class="ts">·</span>
+    <span class="ti">The Renoir</span><span class="ts">·</span>
+    <span class="ti">The All-Courter</span><span class="ts">·</span>
+    <span class="ti">The Monet</span><span class="ts">·</span>
+    <span class="ti">Coming Soon</span><span class="ts">·</span>
+    <span class="ti">OLO Premium Equipment</span><span class="ts">·</span>
+    <span class="ti">olousa.com</span><span class="ts">·</span>
+    <span class="ti">Named After the Masters</span><span class="ts">·</span>
+    <span class="ti">Built for TYPTI</span><span class="ts">·</span>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section id="manifesto">
+  <div class="mf-in r">
+    <div class="mf-bar"></div>
+    <div class="mf-txt">
+      <blockquote class="mfq">"OLO is not a gear company.<br>OLO is a <em>standard.</em>"</blockquote>
+      <div class="mfa"><div class="mfa-line"></div><span class="mfa-txt">The OLO Brand</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="ch">
+    <div class="r">
+      <span class="ey ey-d">The Complete Collection</span>
+      <div class="ch-title">Every OLO Product</div>
+    </div>
+    <span class="ch-hint r">← Scroll to explore →</span>
+  </div>
+  <div class="strip">
+    <div class="sc feat">
+      <div class="scv">
+        <img src="https://typti.com/images/shop/black-racket.webp" alt="OLO Renoir Black">
+        <span class="scb-new">In Stock</span>
+      </div>
+      <div class="scbody">
+        <span class="sc-sty">The All-Courter</span>
+        <div class="sc-nm">Renoir<br><span style="font-size:12px;font-family:var(--fu);font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);">Black</span></div>
+        <p class="sc-desc">Versatility in pure black. Lighter, tighter — built for players who dominate the whole court.</p>
+        <div class="sc-foot"><span class="sc-pr">$199.99</span>
+          <a href="https://www.typti.com/shop" class="btn br" style="padding:9px 16px;font-size:9px;" target="_blank" rel="noopener">Shop →</a>
+        </div>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="scv">
+        <img id="strip-dv" src="https://typti.com/images/shop/blue-racket.webp" alt="OLO da Vinci">
+        <div class="scd-wrap">
+          <div class="scd on" style="background:#0747A1" data-ph="https://typti.com/images/shop/blue-racket.webp"></div>
+          <div class="scd" style="background:#2D7A4F" data-ph="https://typti.com/images/shop/green-racket.webp"></div>
+          <div class="scd" style="background:#C0392B" data-ph="https://typti.com/images/shop/red-racket.webp"></div>
+          <div class="scd" style="background:#F7C0C8" data-ph="https://typti.com/images/shop/pink-racket.webp"></div>
+        </div>
+      </div>
+      <div class="scbody">
+        <span class="sc-sty">The Groundstroker</span>
+        <div class="sc-nm">da Vinci<br><span style="font-size:12px;font-family:var(--fu);font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);">4 Colorways</span></div>
+        <p class="sc-desc">Thickest beam, most open string pattern. Four colors. One play style — baseline dominance.</p>
+        <div class="sc-foot"><span class="sc-pr">$199.99</span>
+          <a href="#davinci" class="btn bw" style="padding:9px 16px;font-size:9px;">Explore →</a>
+        </div>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="scv" style="background:#0D0D0D;">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:100%;gap:12px;">
+          <span style="font-family:var(--fd);font-size:72px;font-weight:300;color:rgba(192,32,43,.1);letter-spacing:.06em;line-height:1;">Monet</span>
+          <span style="font-family:var(--fu);font-size:8px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:rgba(192,32,43,.45);">Coming Soon</span>
+        </div>
+        <span class="scb-soon">Coming Soon</span>
+      </div>
+      <div class="scbody">
+        <span class="sc-sty">The Net Specialist</span>
+        <div class="sc-nm">Monet</div>
+        <p class="sc-desc">Lightest build, thinnest beam, tightest pattern. Built for hand speed, touch, and net play.</p>
+        <div class="sc-foot"><span class="sc-pr-na">Price TBA</span>
+          <button class="btn brg" style="padding:9px 16px;font-size:9px;" onclick="openModal('Notify Me — Monet','The Net Specialist arrives soon. Leave your email and you\'ll be first.')">Notify Me</button>
+        </div>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="scv"><img src="https://typti.com/images/shop/typti-ball.webp" alt="OLO Ball"></div>
+      <div class="scbody">
+        <span class="sc-sty">Official Ball</span>
+        <div class="sc-nm">OLO Ball</div>
+        <p class="sc-desc">The only official ball of TYPTI. 3.5-inch channeled PU foam at 75% density.</p>
+        <div class="sc-foot"><span class="sc-pr">From $14.99</span>
+          <a href="#accessories" class="btn bw" style="padding:9px 16px;font-size:9px;">Packs →</a>
+        </div>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="scv"><img src="https://typti.com/images/shop/racquet-bag.webp" alt="TYPTI Racquet Bag"></div>
+      <div class="scbody">
+        <span class="sc-sty">Carry</span>
+        <div class="sc-nm">Racquet Bag</div>
+        <p class="sc-desc">The official TYPTI racquet bag. Engineered for the court and everywhere between.</p>
+        <div class="sc-foot"><span class="sc-pr">$89.99</span>
+          <a href="https://www.typti.com/shop" class="btn bw" style="padding:9px 16px;font-size:9px;" target="_blank" rel="noopener">Shop →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DA VINCI -->
+<section id="davinci">
+  <div class="dv-g">
+    <div class="dv-vis rl">
+      <div class="dvf">
+        <img src="https://typti.com/images/shop/blue-racket.webp" id="dvph" alt="OLO da Vinci — Blue">
+      </div>
+      <div class="dvswatches" role="group" aria-label="da Vinci colorway">
+        <div class="sw on" tabindex="0" role="button" aria-pressed="true"
+             style="background:#0747A1"
+             data-src="https://typti.com/images/shop/blue-racket.webp"
+             data-nm="da Vinci Blue" data-tint="rgba(7,71,161,0.025)" title="Blue"></div>
+        <div class="sw" tabindex="0" role="button" aria-pressed="false"
+             style="background:#B5EBC6"
+             data-src="https://typti.com/images/shop/green-racket.webp"
+             data-nm="da Vinci Green" data-tint="rgba(45,122,79,0.03)" title="Green"></div>
+        <div class="sw" tabindex="0" role="button" aria-pressed="false"
+             style="background:#D3061B"
+             data-src="https://typti.com/images/shop/red-racket.webp"
+             data-nm="da Vinci Red" data-tint="rgba(192,32,43,0.025)" title="Red"></div>
+        <div class="sw" tabindex="0" role="button" aria-pressed="false"
+             style="background:#F7D6D3"
+             data-src="https://typti.com/images/shop/pink-racket.webp"
+             data-nm="da Vinci Pink" data-tint="rgba(212,88,122,0.025)" title="Pink"></div>
+      </div>
+      <div class="sw-nm" id="dvnm" aria-live="polite">da Vinci Blue</div>
+    </div>
+    <div class="dv-info rr">
+      <span class="ey">The Groundstroker</span>
+      <h2 class="dvh">da Vinci</h2>
+      <blockquote class="artist-pull">
+        "Leonardo was first; first to wonder, first to understand — first to do anything."<br><span style="font-size:.8em;opacity:.7">— Walter Isaacson</span>
+      </blockquote>
+      <p class="dv-p">Built for the baseline. Thickest beam, most open string pattern in the OLO collection — engineered for players who win from the back court. Precise response. Clean energy transfer.</p>
+      <p class="dv-p">OLO's original racket. Available in four colorways at TYPTI.com.</p>
+      <div class="specs">
+        <div class="sp"><div class="spl">Length</div><div class="spv">22 in</div></div>
+        <div class="sp"><div class="spl">Head Size</div><div class="spv">86 in²</div></div>
+        <div class="sp"><div class="spl">Strung Weight</div><div class="spv">9.5 oz / 269g</div></div>
+        <div class="sp"><div class="spl">Swingweight</div><div class="spv">198</div></div>
+        <div class="sp"><div class="spl">String Pattern</div><div class="spv">10 × 11</div></div>
+        <div class="sp"><div class="spl">Tension</div><div class="spv">38–48 lbs</div></div>
+        <div class="sp"><div class="spl">Grip</div><div class="spv">4⅛" (#1)</div></div>
+        <div class="sp"><div class="spl">Play Style</div><div class="spv">Groundstroker</div></div>
+      </div>
+      <div class="price-blk"><span class="pnum">$199.99</span><span class="pea">per racket, strung</span></div>
+      <div class="ptier">Buy 2+: <strong>$139.99 each</strong> · Buy 4+: <strong>$129.99 each</strong><br>+ free 3-pack of OLO balls with every racket</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://www.typti.com/shop" class="btn br" target="_blank" rel="noopener">Shop at TYPTI.com →</a>
+        <a href="#ambassadors" class="btn bk">Ambassador Pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<section id="pullquote">
+  <div class="pq-inner r">
+    <div class="pq-num" aria-hidden="true">02</div>
+    <div class="pq-text">
+      <blockquote>"Every racket is a decision — weight, beam, pattern. OLO makes that decision for a specific style of play."</blockquote>
+      <div class="pq-attr">OLO Equipment Design</div>
+    </div>
+  </div>
+</section>
+
+<!-- RENOIR -->
+<section id="renoir">
+  <div class="rn-stage">
+    <div class="rn-vis rl">
+      <span class="rn-tag">In Stock</span>
+      <img src="https://typti.com/images/shop/black-racket.webp" id="rnph" alt="OLO Renoir Black">
+    </div>
+    <div class="rn-info rr">
+      <span class="ey">The All-Courter</span>
+      <h2 class="rnh">Renoir</h2>
+      <div class="rnh-sub">Black</div>
+      <p class="rn-p">Lighter. Tighter. Blacker. The Renoir is built for players who own the whole court — not just the baseline. Thinner beam, tighter pattern, reduced swing weight for faster reaction at the net.</p>
+      <p class="rn-p">The second racket in the OLO collection. One colorway: pure black.</p>
+      <div class="rn-specs">
+        <div class="rsp"><div class="rspl">Length</div><div class="rspv">22 in</div></div>
+        <div class="rsp"><div class="rspl">Head Size</div><div class="rspv">82 in²</div></div>
+        <div class="rsp"><div class="rspl">Strung Weight</div><div class="rspv">8.9 oz / 252g</div></div>
+        <div class="rsp"><div class="rspl">Swingweight</div><div class="rspv">188</div></div>
+        <div class="rsp"><div class="rspl">String Pattern</div><div class="rspv">11 × 12</div></div>
+        <div class="rsp"><div class="rspl">Tension</div><div class="rspv">40–50 lbs</div></div>
+        <div class="rsp"><div class="rspl">Grip</div><div class="rspv">4⅛" (#1)</div></div>
+        <div class="rsp"><div class="rspl">Play Style</div><div class="rspv">All-Court</div></div>
+      </div>
+      <div class="rn-pr">$199.99</div>
+      <div class="rn-tier">Buy 2+: <strong>$139.99 each</strong> · Buy 4+: <strong>$129.99 each</strong><br>+ free 3-pack of OLO balls with every racket</div>
+      <div class="rn-acts">
+        <a href="https://www.typti.com/shop" class="btn br" target="_blank" rel="noopener">Shop at TYPTI.com →</a>
+        <a href="#ambassadors" class="btn bw">Ambassador Pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MONET -->
+<section id="monet">
+  <div class="mn-ghost" aria-hidden="true">Monet</div>
+  <div class="mn-in">
+    <div class="mn-txt r">
+      <div class="mn-ey">Coming Soon</div>
+      <h2 class="mnh">The <em>Monet</em></h2>
+      <div class="mn-rule"></div>
+      <p class="mn-p">Lightest build in the OLO collection. Thinnest beam. Tightest string pattern. The net specialist — built for hand speed, touch, and volleys. Everything the da Vinci is not.</p>
+      <div class="mn-specs-teaser">
+        <div class="mnt"><div class="mntl">Frame</div><div class="mntv">Lightest</div></div>
+        <div class="mnt"><div class="mntl">Beam</div><div class="mntv">Thinnest</div></div>
+        <div class="mnt"><div class="mntl">Pattern</div><div class="mntv">Tightest</div></div>
+        <div class="mnt"><div class="mntl">Play Style</div><div class="mntv">Net Specialist</div></div>
+      </div>
+      <button class="btn br" onclick="openModal('Notify Me — Monet','The Monet arrives soon. Leave your email and be first to know.')">Notify When Available</button>
+    </div>
+    <div class="mn-vis rr">
+      <div class="mn-circle-inner" style="position:relative;width:min(260px,65vw);height:min(260px,65vw);">
+        <div class="mn-circle">
+          <span class="mn-circle-txt">Coming Soon · OLO Monet · Net Specialist ·&nbsp;</span>
+          <div class="mn-circle-inner">
+            <div class="mn-ci-num">03</div>
+            <div class="mn-ci-lbl">The Monet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section id="compare">
+  <div class="cmp-in">
+    <div class="cmp-hd r">
+      <span class="ey ey-d">Side by Side</span>
+      <h2 style="font-family:var(--fd);font-size:clamp(32px,4.5vw,58px);font-weight:300;color:#fff;line-height:1.02;">The Three Rackets</h2>
+    </div>
+    <div class="cmp-grid st">
+      <div class="cp red">
+        <div class="cp-num">01</div>
+        <div class="cp-sty">The Groundstroker</div>
+        <div class="cp-nm">da Vinci</div>
+        <p class="cp-desc">Maximum power from the baseline. Thickest beam, most open string pattern for topspin and depth.</p>
+        <div class="cp-attrs">
+          <div class="cpa"><span class="cpa-l">Beam</span><span class="cpa-v">Thickest</span></div>
+          <div class="cpa"><span class="cpa-l">Weight</span><span class="cpa-v">9.5 oz</span></div>
+          <div class="cpa"><span class="cpa-l">Pattern</span><span class="cpa-v">10×11 (Open)</span></div>
+          <div class="cpa"><span class="cpa-l">Swing</span><span class="cpa-v">198</span></div>
+          <div class="cpa"><span class="cpa-l">Colors</span><span class="cpa-v">4</span></div>
+          <div class="cpa"><span class="cpa-l">Status</span><span class="cpa-v">In Stock</span></div>
+        </div>
+        <a href="https://www.typti.com/shop" class="btn br" style="margin-top:16px;width:100%;justify-content:center;" target="_blank" rel="noopener">Shop →</a>
+      </div>
+      <div class="cp blu">
+        <div class="cp-num">02</div>
+        <div class="cp-sty">The All-Courter</div>
+        <div class="cp-nm">Renoir</div>
+        <p class="cp-desc">Versatility and precision. Lighter frame, tighter pattern for all-court play and net dominance.</p>
+        <div class="cp-attrs">
+          <div class="cpa"><span class="cpa-l">Beam</span><span class="cpa-v">Medium</span></div>
+          <div class="cpa"><span class="cpa-l">Weight</span><span class="cpa-v">8.9 oz</span></div>
+          <div class="cpa"><span class="cpa-l">Pattern</span><span class="cpa-v">11×12 (Tight)</span></div>
+          <div class="cpa"><span class="cpa-l">Swing</span><span class="cpa-v">188</span></div>
+          <div class="cpa"><span class="cpa-l">Colors</span><span class="cpa-v">1 (Black)</span></div>
+          <div class="cpa"><span class="cpa-l">Status</span><span class="cpa-v">In Stock</span></div>
+        </div>
+        <a href="https://www.typti.com/shop" class="btn br" style="margin-top:16px;width:100%;justify-content:center;" target="_blank" rel="noopener">Shop →</a>
+      </div>
+      <div class="cp dim">
+        <div class="cp-num">03</div>
+        <div class="cp-sty">The Net Specialist</div>
+        <div class="cp-nm">Monet</div>
+        <p class="cp-desc">Maximum touch and hand speed. Lightest build, thinnest beam, tightest pattern — net play mastery.</p>
+        <div class="cp-attrs">
+          <div class="cpa"><span class="cpa-l">Beam</span><span class="cpa-v">Thinnest</span></div>
+          <div class="cpa"><span class="cpa-l">Weight</span><span class="cpa-v">TBA</span></div>
+          <div class="cpa"><span class="cpa-l">Pattern</span><span class="cpa-v">TBA (Tightest)</span></div>
+          <div class="cpa"><span class="cpa-l">Swing</span><span class="cpa-v">TBA</span></div>
+          <div class="cpa"><span class="cpa-l">Colors</span><span class="cpa-v">TBA</span></div>
+          <div class="cpa"><span class="cpa-l">Status</span><span class="cpa-v">Coming Soon</span></div>
+        </div>
+        <button class="btn brg" style="margin-top:16px;width:100%;justify-content:center;" onclick="openModal('Notify Me — Monet','Be first to know when the Monet drops.')">Notify Me →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESSORIES -->
+<section id="accessories">
+  <div class="acc-g">
+    <div class="acc-hd r">
+      <span class="ey" style="color:rgba(9,9,9,.3);">Complete Your Kit</span>
+      <h2 style="font-family:var(--fd);font-size:clamp(32px,4.5vw,58px);font-weight:300;color:var(--k);line-height:1.02;">Balls & Gear</h2>
+    </div>
+    <div class="acc-grid">
+      <div class="ac">
+        <div class="acv"><img src="https://typti.com/images/shop/typti-ball.webp" alt="OLO Ball"></div>
+        <div class="acb">
+          <span class="ac-sty">Official Ball</span>
+          <div class="ac-nm">OLO Ball</div>
+          <p class="ac-desc">The only official ball of TYPTI. 3.5-inch channeled PU foam at 75% density — engineered for the optimal bounce, feel, and durability that OLO rackets deserve.</p>
+          <div class="packs" role="group" aria-label="Select ball pack">
+            <label class="pk on"><input type="radio" name="balls" value="3" style="display:none" checked>
+              <span class="pk-q">3</span><span class="pk-l">Pack</span><span class="pk-p">$14.99</span></label>
+            <label class="pk"><input type="radio" name="balls" value="6" style="display:none">
+              <span class="pk-q">6</span><span class="pk-l">Pack</span><span class="pk-p">$27.99</span></label>
+            <label class="pk"><input type="radio" name="balls" value="12" style="display:none">
+              <span class="pk-q">12</span><span class="pk-l">Pack</span><span class="pk-p">$49.99</span></label>
+            <label class="pk"><input type="radio" name="balls" value="24" style="display:none">
+              <span class="pk-q">24</span><span class="pk-l">Pack</span><span class="pk-p">$89.99</span></label>
+          </div>
+          <div class="ac-spec">
+            <div class="acs"><div class="acs-l">Diameter</div><div class="acs-v">3.5 in</div></div>
+            <div class="acs"><div class="acs-l">Density</div><div class="acs-v">75% PU</div></div>
+            <div class="acs"><div class="acs-l">Surface</div><div class="acs-v">Channeled</div></div>
+            <div class="acs"><div class="acs-l">Type</div><div class="acs-v">Official TYPTI</div></div>
+          </div>
+          <a href="https://www.typti.com/shop" class="btn br" target="_blank" rel="noopener">Shop at TYPTI.com →</a>
+        </div>
+      </div>
+      <div class="ac">
+        <div class="acv"><img src="https://typti.com/images/shop/racquet-bag.webp" alt="TYPTI Racquet Bag"></div>
+        <div class="acb">
+          <span class="ac-sty">Carry</span>
+          <div class="ac-nm">Racquet Bag</div>
+          <p class="ac-desc">The official TYPTI racquet bag. Engineered for the court and everywhere between — holds up to 4 rackets with dedicated ball and gear pockets.</p>
+          <div class="ac-spec">
+            <div class="acs"><div class="acs-l">Rackets</div><div class="acs-v">Up to 4</div></div>
+            <div class="acs"><div class="acs-l">Pockets</div><div class="acs-v">3 compartments</div></div>
+            <div class="acs"><div class="acs-l">Material</div><div class="acs-v">Durable nylon</div></div>
+            <div class="acs"><div class="acs-l">Carry</div><div class="acs-v">Backpack + tote</div></div>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:16px;">
+            <span style="font-family:var(--fd);font-size:32px;font-weight:300;color:var(--k);">$89.99</span>
+          </div>
+          <a href="https://www.typti.com/shop" class="btn br" target="_blank" rel="noopener">Shop at TYPTI.com →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMBASSADORS -->
+<section id="ambassadors">
+  <div class="am-g">
+    <div class="am-hd r">
+      <span class="ey">Represent OLO</span>
+      <h2>Play OLO.<br>Represent the Standard.</h2>
+      <p>OLO Ambassadors play with the best equipment in TYPTI and share the OLO brand with their communities. Apply for exclusive pricing and benefits.</p>
+    </div>
+    <div class="exps st">
+      <div class="ex">
+        <div class="exl">Who Qualifies</div>
+        <div class="ext">Active TYPTI players who compete regularly and have an engaged network — club leaders, coaches, tournament players, content creators. We're looking for people who care about the game.</div>
+      </div>
+      <div class="ex">
+        <div class="exl">What You Get</div>
+        <div class="ext">Exclusive ambassador pricing on all OLO products, early access to new releases, free equipment for top ambassadors, and recognition across OLO and TYPTI platforms.</div>
+      </div>
+    </div>
+    <div class="perks st">
+      <div class="pk-card">
+        <div class="pkn">01</div>
+        <div class="pkt">Exclusive Pricing</div>
+        <p class="pkp">Ambassador-only rates on every OLO racket, ball pack, and accessory. The more you sell, the deeper the discount.</p>
+      </div>
+      <div class="pk-card">
+        <div class="pkn">02</div>
+        <div class="pkt">Early Access</div>
+        <p class="pkp">Be first to play every new OLO release — including the Monet — before it hits typti.com. Your feedback shapes the product.</p>
+      </div>
+      <div class="pk-card">
+        <div class="pkn">03</div>
+        <div class="pkt">Platform Recognition</div>
+        <p class="pkp">Featured on OLO and TYPTI channels, coaching spotlights, and tournament coverage. Your brand grows with ours.</p>
+      </div>
+    </div>
+    <div class="tier-wrap r">
+      <table class="tier-tbl">
+        <thead>
+          <tr>
+            <th>Tier</th><th>Min. Units/Year</th><th>Racket Price</th><th>Free Equipment</th><th>Early Access</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tnm">OLO Player</td>
+            <td>2+</td>
+            <td class="tpr">$139.99</td>
+            <td class="tno">—</td>
+            <td class="tno">—</td>
+          </tr>
+          <tr>
+            <td class="tnm">OLO Partner</td>
+            <td>10+</td>
+            <td class="tpr">$129.99</td>
+            <td class="tck">✓ Balls</td>
+            <td class="tck">✓ Beta releases</td>
+          </tr>
+          <tr>
+            <td class="tnm">OLO Elite</td>
+            <td>25+</td>
+            <td class="tpr">$109.99</td>
+            <td class="tck">✓ Full kit</td>
+            <td class="tck">✓ Full access</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="r">
+      <div class="am-form-hd">Apply to Become an Ambassador</div>
+      <p class="am-form-p">Submit your email and a member of the OLO team will follow up with a full application. No obligation.</p>
+      <div class="amrow">
+        <input class="aminp" type="email" placeholder="Your email address" id="amEmail" aria-label="Email address">
+        <button class="amsbm" id="amBtn" onclick="submitAmbassador()">Apply Now</button>
+      </div>
+      <p class="amfine">By submitting you agree to our <a href="https://www.typti.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STANDARD -->
+<section id="standard">
+  <div class="std-g">
+    <div class="std-hd r">
+      <span class="ey ey-d">Why OLO</span>
+      <h2>The OLO Standard</h2>
+    </div>
+    <div class="std-items st">
+      <div class="sti">
+        <div class="sti-n">01</div>
+        <div class="sti-t">Named After Masters</div>
+        <p class="sti-p">Every OLO racket carries the name of a visionary — da Vinci, Renoir, Monet. Because tools built for artistry should be named after artists.</p>
+      </div>
+      <div class="sti">
+        <div class="sti-n">02</div>
+        <div class="sti-t">Play-Style Specific</div>
+        <p class="sti-p">No one-size-fits-all. Each OLO is engineered for a specific play style — groundstrokes, all-court, net play. Know who you are. Pick your racket.</p>
+      </div>
+      <div class="sti">
+        <div class="sti-n">03</div>
+        <div class="sti-t">Independent Brand</div>
+        <p class="sti-p">OLO is not a TYPTI product line. OLO is its own brand, with its own identity — built for the game, sold through TYPTI because OLO is TYPTI-only equipment.</p>
+      </div>
+      <div class="sti">
+        <div class="sti-n">04</div>
+        <div class="sti-t">Proven in Play</div>
+        <p class="sti-p">Every OLO spec comes from court testing by real TYPTI players. Not guesswork. Not tradition. Numbers validated by the people who compete with them.</p>
+      </div>
+    </div>
+    <div class="spec-nums st" style="margin-top:2px;">
+      <div class="snum">
+        <span class="snum-v" data-target="2">0</span>
+        <span class="snum-l">Rackets</span>
+      </div>
+      <div class="snum">
+        <span class="snum-v" data-target="4">0</span>
+        <span class="snum-l">Colorways</span>
+      </div>
+      <div class="snum">
+        <span class="snum-v" data-target="199">0</span>
+        <span class="snum-l">USD per Racket</span>
+      </div>
+      <div class="snum">
+        <span class="snum-v" data-target="22">0</span>
+        <span class="snum-l">Inch Length</span>
+      </div>
+      <div class="snum">
+        <span class="snum-v" data-target="100">0</span>
+        <span class="snum-l">% TYPTI Exclusive</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPTI -->
+<section id="typti">
+  <div class="ty-g">
+    <div class="ty-info r">
+      <span class="ey" style="color:rgba(255,120,0,.75);">Sold Exclusively Through</span>
+      <h2 class="ty-h">TYPTI.com</h2>
+      <p class="ty-p">OLO equipment is available exclusively through TYPTI.com — the official home of the game. Every OLO racket, ball, and accessory ships through TYPTI's platform, backed by TYPTI's support and community.</p>
+      <p class="ty-p">When you buy OLO, you're buying into the ecosystem that created it. That's the point.</p>
+      <div class="ty-links">
+        <a href="https://www.typti.com/shop" class="tyl" target="_blank" rel="noopener">Shop OLO at TYPTI.com →</a>
+        <a href="https://www.typti.com" class="tyl" target="_blank" rel="noopener">Learn About TYPTI →</a>
+        <a href="https://www.typti.com/tournaments" class="tyl" target="_blank" rel="noopener">Find a Tournament →</a>
+      </div>
+    </div>
+    <div class="rr">
+      <div class="ty-rl">Official Equipment of TYPTI</div>
+      <img src="https://typti.com/images/shop/blue-racket.webp" alt="OLO at TYPTI.com" class="ty-ri" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-g">
+    <div class="ft-brand">
+      <div class="ft-logo-txt">OLO</div>
+      <span class="ft-dom">olousa.com</span>
+      <p class="ft-tl">Premium TYPTI equipment. Named after the masters. Built for those who play like one.</p>
+      <div class="ftsoc">
+        <a href="https://www.typti.com" class="ftsa" target="_blank" rel="noopener">TYPTI</a>
+        <a href="mailto:ambassador@typti.com" class="ftsa">Contact</a>
+      </div>
+    </div>
+    <div>
+      <span class="ft-ct">Rackets</span>
+      <ul class="ft-ls">
+        <li><a href="#davinci">da Vinci →</a></li>
+        <li><a href="#renoir">Renoir →</a></li>
+        <li><a href="#monet">Monet (Soon)</a></li>
+        <li><a href="#compare">Compare All</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="ft-ct">Gear</span>
+      <ul class="ft-ls">
+        <li><a href="#accessories">OLO Ball</a></li>
+        <li><a href="#accessories">Racquet Bag</a></li>
+        <li><a href="https://www.typti.com/shop" target="_blank" rel="noopener">Shop All →</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="ft-ct">Brand</span>
+      <ul class="ft-ls">
+        <li><a href="#manifesto">Our Standard</a></li>
+        <li><a href="#ambassadors">Ambassadors</a></li>
+        <li><a href="#standard">Why OLO</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="ft-ct">TYPTI</span>
+      <ul class="ft-ls">
+        <li><a href="https://www.typti.com" target="_blank" rel="noopener">typti.com →</a></li>
+        <li><a href="https://www.typti.com/tournaments" target="_blank" rel="noopener">Tournaments</a></li>
+        <li><a href="https://www.typti.com/rankings" target="_blank" rel="noopener">Rankings</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-btm">
+    <span class="ft-copy">© 2026 OLO — An Independent TYPTI Equipment Brand</span>
+    <div class="ft-doms">
+      <a href="https://olousa.com" class="ftd">olousa.com</a>
+      <a href="https://www.typti.com" class="ftd">typti.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="mlov" id="modal" role="dialog" aria-modal="true" aria-labelledby="mlTitle">
+  <div class="mlbox">
+    <button class="mlx" onclick="closeModal()" aria-label="Close">×</button>
+    <div class="ml-ey" id="mlEy">OLO Equipment</div>
+    <div class="ml-ttl" id="mlTitle">Get Notified</div>
+    <p class="ml-desc" id="mlDesc">Leave your email and we'll let you know when it's ready.</p>
+    <div id="mlForm">
+      <input class="ml-inp" type="email" placeholder="Your email address" id="mlEmail" aria-label="Email address">
+      <button class="ml-sbm" onclick="submitModal(event)">Notify Me</button>
+    </div>
+    <div class="ml-ok" id="mlOk">
+      <span class="ml-ok-m">✓</span>
+      <div class="ml-ok-t">You're on the list.</div>
+      <p class="ml-ok-s">We'll be in touch when it's ready.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---- Preloader ---- */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('pl').classList.add('out'), 1400);
+});
+
+/* ---- Scroll progress ---- */
+const spb = document.getElementById('spb');
+const stb = document.getElementById('stb');
+window.addEventListener('scroll', () => {
+  const p = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+  spb.style.width = (p * 100) + '%';
+  stb.classList.toggle('v', window.scrollY > 500);
+}, {passive:true});
+
+/* ---- Scroll animations ---- */
+document.documentElement.classList.add('ja');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('v'); io.unobserve(e.target); }});
+}, {threshold:0.08});
+document.querySelectorAll('.r,.rl,.rr,.rs,.st').forEach(el => io.observe(el));
+
+/* ---- Animated counters ---- */
+const cio = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    cio.unobserve(e.target);
+    const target = parseInt(e.target.dataset.target);
+    const dur = 1200;
+    const start = performance.now();
+    const tick = now => {
+      const p = Math.min((now - start) / dur, 1);
+      const val = Math.round(p * p * target);
+      e.target.textContent = target >= 100 ? '$' + val : val;
+      if(p < 1) requestAnimationFrame(tick);
+      else e.target.textContent = target >= 100 ? '$' + target : target;
+    };
+    requestAnimationFrame(tick);
+  });
+}, {threshold:0.5});
+document.querySelectorAll('[data-target]').forEach(el => cio.observe(el));
+
+/* ---- Custom cursor ---- */
+const cur = document.getElementById('cur');
+if(window.matchMedia('(hover:hover)').matches) {
+  document.addEventListener('mousemove', e => {
+    cur.style.left = e.clientX + 'px';
+    cur.style.top = e.clientY + 'px';
+  }, {passive:true});
+  document.querySelectorAll('a,button,[tabindex]').forEach(el => {
+    el.addEventListener('mouseenter', () => cur.classList.add('big'));
+    el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+  });
+}
+
+/* ---- Mobile menu ---- */
+const ham = document.getElementById('ham');
+const mmenu = document.getElementById('mmenu');
+function closeMM() {
+  ham.classList.remove('on');
+  mmenu.classList.remove('on');
+  mmenu.setAttribute('aria-hidden','true');
+  ham.setAttribute('aria-expanded','false');
+}
+ham.addEventListener('click', () => {
+  const open = !mmenu.classList.contains('on');
+  ham.classList.toggle('on');
+  mmenu.classList.toggle('on');
+  mmenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+  ham.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+mmenu.addEventListener('click', e => { if(e.target === mmenu) closeMM(); });
+
+/* ---- Hero colorway swatches ---- */
+const hph = document.getElementById('hph');
+const hcwnm = document.getElementById('hcwnm');
+document.querySelectorAll('.hcw').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.hcw').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed','false'); });
+    btn.classList.add('on');
+    btn.setAttribute('aria-pressed','true');
+    hph.style.opacity = '0.4';
+    hph.src = btn.dataset.src;
+    hph.onload = () => { hph.style.opacity = '1'; };
+    hcwnm.textContent = btn.dataset.nm;
+  });
+});
+
+/* ---- Collection strip swatches ---- */
+const sdv = document.getElementById('strip-dv');
+document.querySelectorAll('.scd').forEach(d => {
+  d.addEventListener('click', () => {
+    document.querySelectorAll('.scd').forEach(x => x.classList.remove('on'));
+    d.classList.add('on');
+    sdv.style.opacity = '0.4';
+    sdv.src = d.dataset.ph;
+    sdv.onload = () => { sdv.style.opacity = '1'; };
+  });
+});
+
+/* ---- da Vinci colorway ---- */
+const dvph = document.getElementById('dvph');
+const dvnm = document.getElementById('dvnm');
+document.querySelectorAll('.sw').forEach(sw => {
+  sw.addEventListener('click', () => {
+    document.querySelectorAll('.sw').forEach(s => { s.classList.remove('on'); s.setAttribute('aria-pressed','false'); });
+    sw.classList.add('on');
+    sw.setAttribute('aria-pressed','true');
+    dvph.style.opacity = '0.3';
+    dvph.src = sw.dataset.src;
+    dvph.onload = () => { dvph.style.opacity = '1'; };
+    dvnm.textContent = sw.dataset.nm;
+    document.getElementById('davinci').style.setProperty('--dv-bg', '#F8F6F3');
+  });
+  sw.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sw.click(); }});
+});
+
+/* ---- Ball pack selector ---- */
+document.querySelectorAll('.pk').forEach(pk => {
+  pk.addEventListener('click', () => {
+    document.querySelectorAll('.pk').forEach(p => p.classList.remove('on'));
+    pk.classList.add('on');
+  });
+});
+
+/* ---- Nav active link ---- */
+const sections = document.querySelectorAll('section[id],div[id]');
+const navLinks = document.querySelectorAll('.nlinks a');
+const navIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('on'));
+      const link = document.querySelector(`.nlinks a[href="#${e.target.id}"]`);
+      if(link) link.classList.add('on');
+    }
+  });
+}, {threshold:0.4});
+sections.forEach(s => navIO.observe(s));
+
+/* ---- Smooth hash scroll ---- */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+    if(target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+
+/* ---- Modal ---- */
+function openModal(title, desc) {
+  document.getElementById('mlTitle').textContent = title;
+  document.getElementById('mlDesc').textContent = desc;
+  document.getElementById('mlForm').style.display = 'block';
+  document.getElementById('mlOk').style.display = 'none';
+  document.getElementById('mlEmail').value = '';
+  document.getElementById('modal').classList.add('on');
+  document.getElementById('mlEmail').focus();
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('on');
+}
+function submitModal(e) {
+  e.preventDefault();
+  const email = document.getElementById('mlEmail').value.trim();
+  if(!email || !email.includes('@')) {
+    document.getElementById('mlEmail').style.borderColor = 'var(--r)';
+    return;
+  }
+  document.getElementById('mlForm').style.display = 'none';
+  document.getElementById('mlOk').style.display = 'block';
+  setTimeout(closeModal, 2800);
+}
+document.getElementById('modal').addEventListener('click', e => { if(e.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+/* ---- Ambassador form ---- */
+function submitAmbassador() {
+  const email = document.getElementById('amEmail').value.trim();
+  if(!email || !email.includes('@')) {
+    document.getElementById('amEmail').style.borderColor = 'var(--r)';
+    return;
+  }
+  const btn = document.getElementById('amBtn');
+  btn.textContent = '✓ Applied';
+  btn.style.background = '#2D7A4F';
+  document.getElementById('amEmail').disabled = true;
+  btn.disabled = true;
+}
+</script>
+</body>
+</html>
