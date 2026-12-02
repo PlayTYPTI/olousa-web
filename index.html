@@ -509,6 +509,23 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 .tbi{display:flex;align-items:center;gap:8px;font-family:var(--fu);font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,250,248,.35);white-space:nowrap;padding:4px 0;}
 .tbi-ic{color:var(--r);font-size:8px;}
 @media(max-width:600px){.tb-inner{gap:8px 24px;}.tbi{font-size:8px;}}
+
+/* ---- FAQ ---- */
+#faq{background:var(--k);padding:88px 0;position:relative;}
+#faq::before{content:'';position:absolute;top:0;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);height:1px;background:var(--s);}
+.faq-g{max-width:800px;margin:0 auto;padding:0 clamp(20px,4vw,56px);}
+.faq-hd{margin-bottom:40px;}
+.faq-hd h2{font-family:var(--fd);font-size:clamp(28px,4vw,52px);font-weight:300;color:#fff;line-height:1.05;}
+.faq-item{border-bottom:1px solid var(--s);}
+.faq-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;text-align:left;color:#fff;cursor:pointer;transition:color .2s;}
+.faq-btn:hover{color:var(--r);}
+.faq-q{font-family:var(--fu);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:inherit;}
+.faq-ic{font-family:var(--fu);font-size:22px;line-height:1;color:var(--r);flex-shrink:0;transition:transform .3s var(--e);user-select:none;}
+.faq-item.open .faq-ic{transform:rotate(45deg);}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .45s var(--e);}
+.faq-body-inner{padding:0 0 22px;font-family:var(--fu);font-size:13px;font-weight:300;color:var(--m);line-height:1.85;max-width:620px;}
+.faq-body-inner a{color:var(--r);border-bottom:1px solid rgba(192,32,43,.35);transition:border-color .2s;}
+.faq-body-inner a:hover{border-color:var(--r);}
 </style>
 </head>
 <body>
@@ -601,7 +618,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
     </div>
     <div class="hvis">
       <img src="https://typti.com/images/shop/blue-racket.webp"
-           id="hph" alt="OLO da Vinci — Blue" loading="eager">
+           id="hph" alt="OLO da Vinci — Blue" loading="eager" decoding="async">
       <div class="hcws" role="group" aria-label="Preview a colorway">
         <button class="hcw on" style="background:#0747A1"
                 data-src="https://typti.com/images/shop/blue-racket.webp"
@@ -687,7 +704,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
   <div class="strip">
     <div class="sc feat">
       <div class="scv">
-        <img src="https://typti.com/images/shop/black-racket.webp" alt="OLO Renoir Black">
+        <img src="https://typti.com/images/shop/black-racket.webp" alt="OLO Renoir Black" loading="lazy" decoding="async">
         <span class="scb-new">In Stock</span>
       </div>
       <div class="scbody">
@@ -701,7 +718,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
     </div>
     <div class="sc">
       <div class="scv">
-        <img id="strip-dv" src="https://typti.com/images/shop/blue-racket.webp" alt="OLO da Vinci">
+        <img id="strip-dv" src="https://typti.com/images/shop/blue-racket.webp" alt="OLO da Vinci" loading="lazy" decoding="async">
         <div class="scd-wrap">
           <div class="scd on" style="background:#0747A1" data-ph="https://typti.com/images/shop/blue-racket.webp"></div>
           <div class="scd" style="background:#2D7A4F" data-ph="https://typti.com/images/shop/green-racket.webp"></div>
@@ -736,7 +753,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
       </div>
     </div>
     <div class="sc">
-      <div class="scv"><img src="https://typti.com/images/shop/typti-ball.webp" alt="OLO Ball"></div>
+      <div class="scv"><img src="https://typti.com/images/shop/typti-ball.webp" alt="OLO Ball" loading="lazy" decoding="async"></div>
       <div class="scbody">
         <span class="sc-sty">Official Ball</span>
         <div class="sc-nm">OLO Ball</div>
@@ -747,7 +764,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
       </div>
     </div>
     <div class="sc">
-      <div class="scv"><img src="https://typti.com/images/shop/racquet-bag.webp" alt="TYPTI Racquet Bag"></div>
+      <div class="scv"><img src="https://typti.com/images/shop/racquet-bag.webp" alt="TYPTI Racquet Bag" loading="lazy" decoding="async"></div>
       <div class="scbody">
         <span class="sc-sty">Carry</span>
         <div class="sc-nm">Racquet Bag</div>
@@ -765,7 +782,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
   <div class="dv-g">
     <div class="dv-vis rl">
       <div class="dvf">
-        <img src="https://typti.com/images/shop/blue-racket.webp" id="dvph" alt="OLO da Vinci — Blue">
+        <img src="https://typti.com/images/shop/blue-racket.webp" id="dvph" alt="OLO da Vinci — Blue" loading="lazy" decoding="async">
       </div>
       <div class="dvswatches" role="group" aria-label="da Vinci colorway">
         <div class="sw on" tabindex="0" role="button" aria-pressed="true"
@@ -831,7 +848,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
   <div class="rn-stage">
     <div class="rn-vis rl">
       <span class="rn-tag">In Stock</span>
-      <img src="https://typti.com/images/shop/black-racket.webp" id="rnph" alt="OLO Renoir Black">
+      <img src="https://typti.com/images/shop/black-racket.webp" id="rnph" alt="OLO Renoir Black" loading="lazy" decoding="async">
     </div>
     <div class="rn-info rr">
       <span class="ey">The All-Courter</span>
@@ -956,7 +973,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
     </div>
     <div class="acc-grid">
       <div class="ac">
-        <div class="acv"><img src="https://typti.com/images/shop/typti-ball.webp" alt="OLO Ball"></div>
+        <div class="acv"><img src="https://typti.com/images/shop/typti-ball.webp" alt="OLO Ball" loading="lazy" decoding="async"></div>
         <div class="acb">
           <span class="ac-sty">Official Ball</span>
           <div class="ac-nm">OLO Ball</div>
@@ -981,7 +998,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
         </div>
       </div>
       <div class="ac">
-        <div class="acv"><img src="https://typti.com/images/shop/racquet-bag.webp" alt="TYPTI Racquet Bag"></div>
+        <div class="acv"><img src="https://typti.com/images/shop/racquet-bag.webp" alt="TYPTI Racquet Bag" loading="lazy" decoding="async"></div>
         <div class="acb">
           <span class="ac-sty">Carry</span>
           <div class="ac-nm">Racquet Bag</div>
@@ -1151,12 +1168,67 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
     </div>
     <div class="rr">
       <div class="ty-rl">Official Equipment of TYPTI</div>
-      <img src="https://typti.com/images/shop/blue-racket.webp" alt="OLO at TYPTI.com" class="ty-ri" loading="lazy">
+      <img src="https://typti.com/images/shop/blue-racket.webp" alt="OLO at TYPTI.com" class="ty-ri" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-g">
+    <div class="faq-hd r">
+      <span class="ey">Need to Know</span>
+      <h2>Common Questions</h2>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
+        <span class="faq-q">Shipping &amp; Delivery</span>
+        <span class="faq-ic" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-body" role="region">
+        <div class="faq-body-inner">
+          All OLO orders ship from the TYPTI warehouse. Standard delivery is 3–7 business days within the United States. Free shipping on orders over $200. Tracking is provided by Square after your order is confirmed.
+        </div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
+        <span class="faq-q">Returns &amp; Exchanges</span>
+        <span class="faq-ic" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-body" role="region">
+        <div class="faq-body-inner">
+          We accept returns within 30 days of delivery for unused equipment in original condition. Contact <a href="mailto:info@typti.com">info@typti.com</a> to begin a return. Rackets that have been strung or used cannot be returned.
+        </div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
+        <span class="faq-q">What is TYPTI?</span>
+        <span class="faq-ic" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-body" role="region">
+        <div class="faq-body-inner">
+          <a href="https://www.typti.com" target="_blank" rel="noopener">TYPTI</a> is the premier platform for platform tennis — covering tournaments, rankings, player profiles, and official equipment. OLO is TYPTI's first independent equipment brand, sold exclusively through the TYPTI ecosystem.
+        </div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-btn" onclick="toggleFaq(this)" aria-expanded="false">
+        <span class="faq-q">Ambassador Pricing</span>
+        <span class="faq-ic" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-body" role="region">
+        <div class="faq-body-inner">
+          OLO Ambassadors receive exclusive discounts on all equipment, plus early access to new colorways and the upcoming Monet racket. Apply with your email in the <a href="#ambassadors">Ambassadors section</a> — we'll reach out with details once your application is reviewed.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="ft-g">
     <div class="ft-brand">
@@ -1594,6 +1666,24 @@ async function startCheckout() {
     txt.textContent = 'Network error — please try again.';
     btn.disabled = false;
     setTimeout(() => { txt.textContent = 'Checkout via Square'; btn.disabled = false; }, 3500);
+  }
+}
+
+/* ---- FAQ accordion ---- */
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const body = item.querySelector('.faq-body');
+  const isOpen = item.classList.contains('open');
+  // close all
+  document.querySelectorAll('.faq-item.open').forEach(el => {
+    el.classList.remove('open');
+    el.querySelector('.faq-body').style.maxHeight = '';
+    el.querySelector('.faq-btn').setAttribute('aria-expanded','false');
+  });
+  if(!isOpen) {
+    item.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+    btn.setAttribute('aria-expanded','true');
   }
 }
 </script>
