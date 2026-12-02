@@ -625,7 +625,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
     <li><a href="#monet" onclick="closeMM()">Monet</a></li>
     <li><a href="#ambassadors" onclick="closeMM()">Ambassadors</a></li>
   </ul>
-  <a href="https://www.typti.com/shop" class="mm-shop" target="_blank" rel="noopener" onclick="closeMM()">Shop at TYPTI.com ↗</a>
+  <button class="mm-shop" onclick="closeMM();openCart()">View Cart</button>
   <div class="mm-foot">olousa.com — Premium TYPTI Equipment</div>
 </div>
 
@@ -643,7 +643,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
       <li><a href="#monet">Monet</a></li>
       <li><a href="#ambassadors">Ambassadors</a></li>
     </ul>
-    <a href="https://www.typti.com/shop" class="nshop" target="_blank" rel="noopener">Shop at TYPTI.com</a>
+    <button class="nshop" onclick="openCart()" aria-label="Open cart">Cart <span id="nav-cart-count" style="display:none;background:var(--r);color:#fff;border-radius:50%;width:16px;height:16px;font-size:9px;line-height:16px;text-align:center;display:inline-flex;align-items:center;justify-content:center;margin-left:4px;"></span></button>
     <button class="nhm" id="ham" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -1736,6 +1736,8 @@ function renderCart() {
   btn.classList.toggle('has-items', totalQty > 0);
   btn.setAttribute('aria-label', totalQty > 0 ? `Open cart, ${totalQty} item${totalQty !== 1 ? 's' : ''}` : 'Open cart');
   totalEl.textContent = '$' + (totalCents / 100).toFixed(2);
+  const navCount = document.getElementById('nav-cart-count');
+  if(navCount) { navCount.textContent = totalQty; navCount.style.display = totalQty > 0 ? 'inline-flex' : 'none'; }
   if(cart.length === 0) {
     container.innerHTML = '<div class="cd-empty">Your cart is empty.</div>';
     return;
