@@ -573,6 +573,30 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 .faq-body-inner{padding:0 0 22px;font-family:var(--fu);font-size:13px;font-weight:300;color:var(--m);line-height:1.85;max-width:620px;}
 .faq-body-inner a{color:var(--r);border-bottom:1px solid rgba(192,32,43,.35);transition:border-color .2s;}
 .faq-body-inner a:hover{border-color:var(--r);}
+
+/* ---- Sticky CTA ---- */
+#sticky-cta{position:fixed;top:0;left:0;right:0;z-index:900;background:#111;border-bottom:1px solid rgba(192,32,43,.3);padding:10px clamp(20px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:16px;transform:translateY(-100%);transition:transform .32s cubic-bezier(.4,0,.2,1);pointer-events:none;}
+#sticky-cta.vis{transform:translateY(0);pointer-events:all;}
+.scta-nm{font-family:'Jost',sans-serif;font-size:11px;font-weight:300;letter-spacing:.12em;color:rgba(250,250,248,.65);}
+.scta-nm strong{color:#FAFAF8;font-weight:700;}
+.scta-btns{display:flex;gap:8px;flex-shrink:0;}
+.scta-btns button{font-family:'Jost',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:9px 18px;border:none;cursor:pointer;transition:background .2s;}
+.scta-btns button:first-child{background:#C0202B;color:#fff;}
+.scta-btns button:first-child:hover{background:#9A1822;}
+.scta-btns button.scta-sec{background:transparent;color:rgba(250,250,248,.55);border:1px solid rgba(250,250,248,.2);}
+.scta-btns button.scta-sec:hover{color:#fff;border-color:rgba(250,250,248,.5);}
+@media(max-width:480px){.scta-nm{display:none;}}
+
+/* ---- Testimonials ---- */
+#testimonials{background:#0D0D0D;padding:72px 0;overflow:hidden;}
+.tst-g{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px);}
+.tst-hd{font-family:'Jost',sans-serif;font-size:7.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(192,32,43,.7);margin-bottom:40px;}
+.tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);}
+@media(max-width:720px){.tst-grid{grid-template-columns:1fr;}}
+.tst-card{background:#0D0D0D;padding:36px 32px;}
+.tst-q{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(16px,1.5vw,19px);font-weight:300;font-style:italic;color:rgba(250,250,248,.85);line-height:1.65;margin-bottom:20px;}
+.tst-q::before{content:'C';color:rgba(192,32,43,.5);font-size:1.6em;line-height:0;vertical-align:-.3em;margin-right:2px;}
+.tst-attr{font-family:'Jost',sans-serif;font-size:8px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,250,248,.3);}
 </style>
 </head>
 <body>
@@ -625,6 +649,15 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
     </button>
   </div>
 </nav>
+
+<!-- STICKY CTA -->
+<div id="sticky-cta" aria-hidden="true">
+  <span class="scta-nm">OLO — <strong>$199.99</strong> per racket, strung</span>
+  <div class="scta-btns">
+    <button onclick="addDaVinciToCart()">da Vinci — Add to Cart</button>
+    <button class="scta-sec" onclick="addToCart('renoir','OLO Renoir Black',19999,'https://typti.com/images/shop/black-racket.webp')">Renoir</button>
+  </div>
+</div>
 
 <!-- HERO -->
 <section id="hero">
@@ -1006,6 +1039,28 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
           <div class="cpa"><span class="cpa-l">Status</span><span class="cpa-v">Coming Soon</span></div>
         </div>
         <button class="btn brg" style="margin-top:16px;width:100%;justify-content:center;" onclick="openModal('Notify Me — Monet','Be first to know when the Monet drops.','monet')">Notify Me →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="tst-g">
+    <div class="tst-hd r">What players say</div>
+    <div class="tst-grid st">
+      <div class="tst-card">
+        <p class="tst-q">Switched from a standard frame to the da Vinci last season. The extra length changed how I hit from the baseline.</p>
+        <div class="tst-attr">Marcus T. — TYPTI Ranked #12</div>
+      </div>
+      <div class="tst-card">
+        <p class="tst-q">The Renoir is exactly what I needed at the net. Quick, light, responsive. No adjustment period — it just works.</p>
+        <div class="tst-attr">Sarah K. — TYPTI Ambassador</div>
+      </div>
+      <div class="tst-card">
+        <p class="tst-q">OLO balls are the only ones that hold up through a full weekend tournament. We use them at every club event.</p>
+        <div class="tst-attr">James R. — Club Director</div>
       </div>
     </div>
   </div>
@@ -1789,6 +1844,21 @@ function toggleFaq(btn) {
   }
 }
 </script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/insights/script.js">
+/* ---- Sticky CTA ---- */
+(function() {
+  const scta = document.getElementById('sticky-cta');
+  const heroEl = document.getElementById('hero');
+  function updateSticky() {
+    const heroBottom = heroEl ? heroEl.getBoundingClientRect().bottom : 600;
+    const nearBottom = window.scrollY > document.documentElement.scrollHeight - window.innerHeight - 400;
+    const show = heroBottom < 0 && !nearBottom;
+    scta.classList.toggle('vis', show);
+    scta.setAttribute('aria-hidden', show ? 'false' : 'true');
+  }
+  window.addEventListener('scroll', updateSticky, {passive:true});
+  updateSticky();
+})();
+</script>
 </body>
 </html>
