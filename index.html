@@ -454,6 +454,49 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 .ml-ok-m{font-family:var(--fd);font-size:58px;color:var(--r);line-height:1;margin-bottom:14px;display:block;}
 .ml-ok-t{font-family:var(--fd);font-size:28px;font-weight:300;color:#fff;margin-bottom:7px;}
 .ml-ok-s{font-family:var(--fu);font-size:11.5px;font-weight:300;color:var(--m);}
+
+/* ---- CART ---- */
+#cart-btn{position:fixed;bottom:24px;left:24px;background:var(--k);border:1px solid var(--s);color:#fff;padding:11px 18px;font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:9px;z-index:200;transition:border-color .2s,background .2s;opacity:0;pointer-events:none;}
+#cart-btn.show{opacity:1;pointer-events:auto;}
+#cart-btn:hover{background:var(--p);border-color:rgba(255,255,255,.18);}
+#cart-count{background:var(--r);color:#fff;font-size:9px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1;}
+
+#cart-drawer{position:fixed;top:0;right:0;width:min(420px,100vw);height:100vh;background:var(--g);border-left:1px solid var(--s);z-index:600;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s var(--e);}
+#cart-drawer.open{transform:none;}
+.cd-head{padding:22px 24px;border-bottom:1px solid var(--s);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.cd-title{font-family:var(--fd);font-size:28px;font-weight:300;color:#fff;}
+.cd-close{color:var(--d);font-size:22px;padding:6px;line-height:1;transition:color .2s;}
+.cd-close:hover{color:#fff;}
+.cd-items{flex:1;overflow-y:auto;padding:20px 24px;}
+.cd-empty{font-family:var(--fu);font-size:12px;font-weight:300;color:var(--d);text-align:center;padding:48px 0;}
+.ci{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--s);}
+.ci-img{width:56px;height:56px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
+.ci-img img{width:44px;height:44px;object-fit:contain;}
+.ci-info{flex:1;min-width:0;}
+.ci-name{font-family:var(--fd);font-size:18px;font-weight:300;color:#fff;line-height:1.1;margin-bottom:2px;}
+.ci-sub{font-family:var(--fu);font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--d);}
+.ci-pr{font-family:var(--fd);font-size:16px;font-weight:300;color:var(--r);flex-shrink:0;}
+.ci-qty{display:flex;align-items:center;gap:0;margin-top:8px;}
+.ci-qty button{width:28px;height:28px;border:1px solid var(--s);color:var(--m);font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s;font-family:var(--fu);}
+.ci-qty button:hover{border-color:rgba(255,255,255,.25);color:#fff;}
+.ci-qty span{width:34px;text-align:center;font-family:var(--fu);font-size:12px;font-weight:400;color:#fff;border-top:1px solid var(--s);border-bottom:1px solid var(--s);height:28px;display:flex;align-items:center;justify-content:center;}
+.ci-rm{color:rgba(255,255,255,.18);font-size:18px;padding:4px 6px;transition:color .2s;line-height:1;margin-left:8px;}
+.ci-rm:hover{color:var(--r);}
+.cd-foot{padding:20px 24px;border-top:1px solid var(--s);flex-shrink:0;}
+.cd-subtotal{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;}
+.cd-sub-lbl{font-family:var(--fu);font-size:9px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--d);}
+.cd-sub-val{font-family:var(--fd);font-size:28px;font-weight:300;color:#fff;}
+.cd-checkout{width:100%;background:var(--r);color:#fff;padding:16px;font-family:var(--fu);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.cd-checkout:hover{background:var(--rd);}
+.cd-checkout:disabled{opacity:.5;cursor:not-allowed;}
+.cd-note{font-family:var(--fu);font-size:9.5px;font-weight:300;color:var(--d);text-align:center;margin-top:12px;line-height:1.6;}
+.cd-note a{color:rgba(255,255,255,.32);border-bottom:1px solid rgba(255,255,255,.12);}
+#cart-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:599;opacity:0;pointer-events:none;transition:opacity .35s;backdrop-filter:blur(4px);}
+#cart-ov.show{opacity:1;pointer-events:auto;}
+
+/* ---- Add-to-cart flash ---- */
+.atc-flash{position:fixed;top:calc(var(--nh) + 12px);right:20px;background:var(--g);border:1px solid rgba(255,255,255,.12);padding:12px 18px;font-family:var(--fu);font-size:9.5px;font-weight:600;letter-spacing:.12em;color:#fff;z-index:400;transform:translateY(-8px);opacity:0;transition:all .3s var(--e);pointer-events:none;}
+.atc-flash.show{opacity:1;transform:none;}
 </style>
 </head>
 <body>
@@ -630,7 +673,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
         <div class="sc-nm">Renoir<br><span style="font-size:12px;font-family:var(--fu);font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);">Black</span></div>
         <p class="sc-desc">Versatility in pure black. Lighter, tighter — built for players who dominate the whole court.</p>
         <div class="sc-foot"><span class="sc-pr">$199.99</span>
-          <a href="https://www.typti.com/shop" class="btn br" style="padding:9px 16px;font-size:9px;" target="_blank" rel="noopener">Shop →</a>
+          <button class="btn br" style="padding:9px 16px;font-size:9px;" onclick="addToCart('renoir','OLO Renoir Black',19999,'https://typti.com/images/shop/black-racket.webp')">Add to Cart</button>
         </div>
       </div>
     </div>
@@ -649,7 +692,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
         <div class="sc-nm">da Vinci<br><span style="font-size:12px;font-family:var(--fu);font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);">4 Colorways</span></div>
         <p class="sc-desc">Thickest beam, most open string pattern. Four colors. One play style — baseline dominance.</p>
         <div class="sc-foot"><span class="sc-pr">$199.99</span>
-          <a href="#davinci" class="btn bw" style="padding:9px 16px;font-size:9px;">Explore →</a>
+          <button class="btn bw" style="padding:9px 16px;font-size:9px;" onclick="addDaVinciToCart()">Add to Cart</button>
         </div>
       </div>
     </div>
@@ -666,7 +709,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
         <div class="sc-nm">Monet</div>
         <p class="sc-desc">Lightest build, thinnest beam, tightest pattern. Built for hand speed, touch, and net play.</p>
         <div class="sc-foot"><span class="sc-pr-na">Price TBA</span>
-          <button class="btn brg" style="padding:9px 16px;font-size:9px;" onclick="openModal('Notify Me — Monet','The Net Specialist arrives soon. Leave your email and you\'ll be first.')">Notify Me</button>
+          <button class="btn brg" style="padding:9px 16px;font-size:9px;" onclick="openModal('Notify Me — Monet','The Net Specialist arrives soon. Leave your email and you\'ll be first.','monet')">Notify Me</button>
         </div>
       </div>
     </div>
@@ -688,7 +731,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
         <div class="sc-nm">Racquet Bag</div>
         <p class="sc-desc">The official TYPTI racquet bag. Engineered for the court and everywhere between.</p>
         <div class="sc-foot"><span class="sc-pr">$89.99</span>
-          <a href="https://www.typti.com/shop" class="btn bw" style="padding:9px 16px;font-size:9px;" target="_blank" rel="noopener">Shop →</a>
+          <button class="btn bw" style="padding:9px 16px;font-size:9px;" onclick="addToCart('bag','TYPTI Racquet Bag',8999,'https://typti.com/images/shop/racquet-bag.webp')">Add to Cart</button>
         </div>
       </div>
     </div>
@@ -743,7 +786,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
       <div class="price-blk"><span class="pnum">$199.99</span><span class="pea">per racket, strung</span></div>
       <div class="ptier">Buy 2+: <strong>$139.99 each</strong> · Buy 4+: <strong>$129.99 each</strong><br>+ free 3-pack of OLO balls with every racket</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="https://www.typti.com/shop" class="btn br" target="_blank" rel="noopener">Shop at TYPTI.com →</a>
+        <button class="btn br" onclick="addDaVinciToCart()">Add to Cart — $199.99</button>
         <a href="#ambassadors" class="btn bk">Ambassador Pricing</a>
       </div>
     </div>
@@ -787,7 +830,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
       <div class="rn-pr">$199.99</div>
       <div class="rn-tier">Buy 2+: <strong>$139.99 each</strong> · Buy 4+: <strong>$129.99 each</strong><br>+ free 3-pack of OLO balls with every racket</div>
       <div class="rn-acts">
-        <a href="https://www.typti.com/shop" class="btn br" target="_blank" rel="noopener">Shop at TYPTI.com →</a>
+        <button class="btn br" onclick="addToCart('renoir','OLO Renoir Black',19999,'https://typti.com/images/shop/black-racket.webp')">Add to Cart — $199.99</button>
         <a href="#ambassadors" class="btn bw">Ambassador Pricing</a>
       </div>
     </div>
@@ -809,7 +852,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
         <div class="mnt"><div class="mntl">Pattern</div><div class="mntv">Tightest</div></div>
         <div class="mnt"><div class="mntl">Play Style</div><div class="mntv">Net Specialist</div></div>
       </div>
-      <button class="btn br" onclick="openModal('Notify Me — Monet','The Monet arrives soon. Leave your email and be first to know.')">Notify When Available</button>
+      <button class="btn br" onclick="openModal('Notify Me — Monet','The Monet arrives soon. Leave your email and be first to know.','monet')">Notify When Available</button>
     </div>
     <div class="mn-vis rr">
       <div class="mn-circle-inner" style="position:relative;width:min(260px,65vw);height:min(260px,65vw);">
@@ -846,7 +889,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
           <div class="cpa"><span class="cpa-l">Colors</span><span class="cpa-v">4</span></div>
           <div class="cpa"><span class="cpa-l">Status</span><span class="cpa-v">In Stock</span></div>
         </div>
-        <a href="https://www.typti.com/shop" class="btn br" style="margin-top:16px;width:100%;justify-content:center;" target="_blank" rel="noopener">Shop →</a>
+        <button class="btn br" style="margin-top:16px;width:100%;justify-content:center;" onclick="addDaVinciToCart()">Add to Cart</button>
       </div>
       <div class="cp blu">
         <div class="cp-num">02</div>
@@ -861,7 +904,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
           <div class="cpa"><span class="cpa-l">Colors</span><span class="cpa-v">1 (Black)</span></div>
           <div class="cpa"><span class="cpa-l">Status</span><span class="cpa-v">In Stock</span></div>
         </div>
-        <a href="https://www.typti.com/shop" class="btn br" style="margin-top:16px;width:100%;justify-content:center;" target="_blank" rel="noopener">Shop →</a>
+        <button class="btn br" style="margin-top:16px;width:100%;justify-content:center;" onclick="addToCart('renoir','OLO Renoir Black',19999,'https://typti.com/images/shop/black-racket.webp')">Add to Cart</button>
       </div>
       <div class="cp dim">
         <div class="cp-num">03</div>
@@ -876,7 +919,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
           <div class="cpa"><span class="cpa-l">Colors</span><span class="cpa-v">TBA</span></div>
           <div class="cpa"><span class="cpa-l">Status</span><span class="cpa-v">Coming Soon</span></div>
         </div>
-        <button class="btn brg" style="margin-top:16px;width:100%;justify-content:center;" onclick="openModal('Notify Me — Monet','Be first to know when the Monet drops.')">Notify Me →</button>
+        <button class="btn brg" style="margin-top:16px;width:100%;justify-content:center;" onclick="openModal('Notify Me — Monet','Be first to know when the Monet drops.','monet')">Notify Me →</button>
       </div>
     </div>
   </div>
@@ -912,7 +955,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
             <div class="acs"><div class="acs-l">Surface</div><div class="acs-v">Channeled</div></div>
             <div class="acs"><div class="acs-l">Type</div><div class="acs-v">Official TYPTI</div></div>
           </div>
-          <a href="https://www.typti.com/shop" class="btn br" target="_blank" rel="noopener">Shop at TYPTI.com →</a>
+          <button class="btn br" onclick="addBallsToCart()">Add to Cart</button>
         </div>
       </div>
       <div class="ac">
@@ -930,7 +973,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
           <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:16px;">
             <span style="font-family:var(--fd);font-size:32px;font-weight:300;color:var(--k);">$89.99</span>
           </div>
-          <a href="https://www.typti.com/shop" class="btn br" target="_blank" rel="noopener">Shop at TYPTI.com →</a>
+          <button class="btn br" onclick="addToCart('bag','TYPTI Racquet Bag',8999,'https://typti.com/images/shop/racquet-bag.webp')">Add to Cart</button>
         </div>
       </div>
     </div>
@@ -1146,6 +1189,39 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
   </div>
 </footer>
 
+<!-- CART OVERLAY -->
+<div id="cart-ov" onclick="closeCart()"></div>
+
+<!-- CART DRAWER -->
+<div id="cart-drawer" role="dialog" aria-modal="true" aria-label="Your cart">
+  <div class="cd-head">
+    <div class="cd-title">Your Cart</div>
+    <button class="cd-close" onclick="closeCart()" aria-label="Close cart">×</button>
+  </div>
+  <div class="cd-items" id="cd-items">
+    <div class="cd-empty">Your cart is empty.</div>
+  </div>
+  <div class="cd-foot">
+    <div class="cd-subtotal">
+      <span class="cd-sub-lbl">Subtotal</span>
+      <span class="cd-sub-val" id="cd-total">$0.00</span>
+    </div>
+    <button class="cd-checkout" id="cd-checkout-btn" onclick="startCheckout()">
+      <span id="cd-btn-txt">Checkout via Square</span>
+    </button>
+    <p class="cd-note">Secure checkout powered by <a href="https://squareup.com" target="_blank" rel="noopener">Square</a>. Ships from TYPTI warehouse.</p>
+  </div>
+</div>
+
+<!-- CART BUTTON (floating) -->
+<button id="cart-btn" onclick="openCart()" aria-label="Open cart">
+  Cart
+  <span id="cart-count">0</span>
+</button>
+
+<!-- ADD TO CART FLASH -->
+<div class="atc-flash" id="atc-flash" aria-live="polite"></div>
+
 <!-- MODAL -->
 <div class="mlov" id="modal" role="dialog" aria-modal="true" aria-labelledby="mlTitle">
   <div class="mlbox">
@@ -1317,7 +1393,9 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 });
 
 /* ---- Modal ---- */
-function openModal(title, desc) {
+let _modalType = 'general';
+function openModal(title, desc, type) {
+  _modalType = type || 'general';
   document.getElementById('mlTitle').textContent = title;
   document.getElementById('mlDesc').textContent = desc;
   document.getElementById('mlForm').style.display = 'block';
@@ -1329,13 +1407,20 @@ function openModal(title, desc) {
 function closeModal() {
   document.getElementById('modal').classList.remove('on');
 }
-function submitModal(e) {
+async function submitModal(e) {
   e.preventDefault();
   const email = document.getElementById('mlEmail').value.trim();
   if(!email || !email.includes('@')) {
     document.getElementById('mlEmail').style.borderColor = 'var(--r)';
     return;
   }
+  try {
+    await fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, type: _modalType }),
+    });
+  } catch(_) {}
   document.getElementById('mlForm').style.display = 'none';
   document.getElementById('mlOk').style.display = 'block';
   setTimeout(closeModal, 2800);
@@ -1344,17 +1429,150 @@ document.getElementById('modal').addEventListener('click', e => { if(e.target.id
 document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
 
 /* ---- Ambassador form ---- */
-function submitAmbassador() {
+async function submitAmbassador() {
   const email = document.getElementById('amEmail').value.trim();
+  const note = (document.getElementById('amNote') || {}).value || '';
   if(!email || !email.includes('@')) {
     document.getElementById('amEmail').style.borderColor = 'var(--r)';
     return;
   }
+  try {
+    await fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, type: 'ambassador', note }),
+    });
+  } catch(_) {}
   const btn = document.getElementById('amBtn');
   btn.textContent = '✓ Applied';
   btn.style.background = '#2D7A4F';
   document.getElementById('amEmail').disabled = true;
   btn.disabled = true;
+}
+
+/* ---- Cart ---- */
+let cart = [];
+
+function addToCart(id, name, price, img, variant) {
+  const key = id + (variant || '');
+  const existing = cart.find(i => i.id === id && i.variant === (variant || ''));
+  if(existing) { existing.qty++; }
+  else { cart.push({ id, name, price, img: img || '', qty: 1, variant: variant || '' }); }
+  renderCart();
+  showFlash(name);
+  openCart();
+}
+
+function addDaVinciToCart() {
+  const activeSw = document.querySelector('.sw.on');
+  const variant = activeSw ? activeSw.dataset.nm : 'OLO Blue';
+  const img = activeSw ? activeSw.dataset.src : 'https://typti.com/images/shop/blue-racket.webp';
+  addToCart('da-vinci', 'OLO da Vinci', 19999, img, variant);
+}
+
+function addBallsToCart() {
+  const activePk = document.querySelector('.pk.on input');
+  const val = activePk ? activePk.value : '3';
+  const packs = {
+    '3':  { id: 'ball-3',  name: 'OLO Ball 3-Pack',  price: 1499 },
+    '6':  { id: 'ball-6',  name: 'OLO Ball 6-Pack',  price: 2799 },
+    '12': { id: 'ball-12', name: 'OLO Ball 12-Pack', price: 4999 },
+    '24': { id: 'ball-24', name: 'OLO Ball 24-Pack', price: 8999 },
+  };
+  const p = packs[val] || packs['3'];
+  addToCart(p.id, p.name, p.price, 'https://typti.com/images/shop/typti-ball.webp');
+}
+
+function removeFromCart(id, variant) {
+  cart = cart.filter(i => !(i.id === id && i.variant === variant));
+  renderCart();
+}
+
+function updateQty(id, variant, delta) {
+  const item = cart.find(i => i.id === id && i.variant === variant);
+  if(!item) return;
+  item.qty = Math.max(0, item.qty + delta);
+  if(item.qty === 0) removeFromCart(id, variant);
+  else renderCart();
+}
+
+function renderCart() {
+  const container = document.getElementById('cd-items');
+  const totalEl   = document.getElementById('cd-total');
+  const countEl   = document.getElementById('cart-count');
+  const btn       = document.getElementById('cart-btn');
+  const totalQty  = cart.reduce((s, i) => s + i.qty, 0);
+  const totalCents= cart.reduce((s, i) => s + i.price * i.qty, 0);
+  countEl.textContent = totalQty;
+  btn.classList.toggle('has-items', totalQty > 0);
+  totalEl.textContent = '$' + (totalCents / 100).toFixed(2);
+  if(cart.length === 0) {
+    container.innerHTML = '<div class="cd-empty">Your cart is empty.</div>';
+    return;
+  }
+  container.innerHTML = cart.map(item => `
+    <div class="ci">
+      <img class="ci-img" src="${item.img}" alt="${item.name}" onerror="this.style.display='none'">
+      <div class="ci-info">
+        <div class="ci-nm">${item.name}${item.variant ? ' — ' + item.variant : ''}</div>
+        <div class="ci-pr">$${(item.price / 100).toFixed(2)}</div>
+      </div>
+      <div class="ci-qty">
+        <button onclick="updateQty('${item.id}','${item.variant}',-1)" aria-label="Decrease">−</button>
+        <span>${item.qty}</span>
+        <button onclick="updateQty('${item.id}','${item.variant}',1)" aria-label="Increase">+</button>
+      </div>
+      <button class="ci-rm" onclick="removeFromCart('${item.id}','${item.variant}')" aria-label="Remove item">×</button>
+    </div>
+  `).join('');
+}
+
+function openCart() {
+  document.getElementById('cart-drawer').classList.add('on');
+  document.getElementById('cart-ov').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  document.getElementById('cart-drawer').classList.remove('on');
+  document.getElementById('cart-ov').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+let _flashTimer;
+function showFlash(name) {
+  const el = document.getElementById('atc-flash');
+  el.textContent = name + ' added to cart';
+  el.classList.add('on');
+  clearTimeout(_flashTimer);
+  _flashTimer = setTimeout(() => el.classList.remove('on'), 2500);
+}
+
+async function startCheckout() {
+  if(cart.length === 0) return;
+  const btn = document.getElementById('cd-checkout-btn');
+  const txt = document.getElementById('cd-btn-txt');
+  btn.disabled = true;
+  txt.textContent = 'Preparing checkout…';
+  try {
+    const res = await fetch('/api/create-checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: cart.map(i => ({ id: i.id, qty: i.qty, variant: i.variant })) }),
+    });
+    const data = await res.json();
+    if(data.url) {
+      window.location.href = data.url;
+    } else {
+      txt.textContent = data.error || 'Checkout error — please try again.';
+      btn.disabled = false;
+      setTimeout(() => { txt.textContent = 'Checkout via Square'; btn.disabled = false; }, 3500);
+    }
+  } catch(_) {
+    txt.textContent = 'Network error — please try again.';
+    btn.disabled = false;
+    setTimeout(() => { txt.textContent = 'Checkout via Square'; btn.disabled = false; }, 3500);
+  }
 }
 </script>
 </body>
