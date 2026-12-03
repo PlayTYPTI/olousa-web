@@ -734,7 +734,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 <!-- TRUST BADGES -->
 <div class="trust-bar" aria-label="Why OLO">
   <div class="tb-inner">
-    <div class="tbi"><span class="tbi-ic">✦</span><span>Free shipping on orders over $200</span></div>
+    <div class="tbi"><span class="tbi-ic">✦</span><span>Free shipping on orders $200+</span></div>
     <div class="tbi"><span class="tbi-ic">✦</span><span>Official TYPTI equipment</span></div>
     <div class="tbi"><span class="tbi-ic">✦</span><span>Secure checkout via Square</span></div>
     <div class="tbi"><span class="tbi-ic">✦</span><span>Ships from TYPTI warehouse</span></div>
@@ -1302,7 +1302,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
       </button>
       <div class="faq-body" role="region">
         <div class="faq-body-inner">
-          All OLO orders ship from the TYPTI warehouse. Standard delivery is 3–7 business days within the United States. Free shipping on orders over $200. Tracking is provided by Square after your order is confirmed.
+          All OLO orders ship from the TYPTI warehouse. Standard delivery is 3–7 business days within the United States. Free shipping on orders $200+. Tracking is provided by Square after your order is confirmed.
         </div>
       </div>
     </div>
@@ -1560,6 +1560,9 @@ document.querySelectorAll('.hcw').forEach(btn => {
     hph.src = btn.dataset.src;
     hph.onload = () => { hph.style.opacity = '1'; };
     hcwnm.textContent = btn.dataset.nm;
+    // Sync to da Vinci section swatch so Add to Cart picks the right colorway
+    const matchSw = document.querySelector(`.sw[data-src="${btn.dataset.src}"]`);
+    if(matchSw) matchSw.click();
   });
 });
 
@@ -1756,13 +1759,13 @@ function renderCart() {
       <div class="ci-img"><img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'"></div>
       <div class="ci-info">
         <div class="ci-nm">${item.name}${item.variant ? ' — ' + item.variant : ''}</div>
-        <div class="ci-pr">$${(item.price / 100).toFixed(2)}</div>
+        <div class="ci-qty">
+          <button onclick="updateQty('${item.id}','${item.variant}',-1)" aria-label="Decrease">−</button>
+          <span>${item.qty}</span>
+          <button onclick="updateQty('${item.id}','${item.variant}',1)" aria-label="Increase">+</button>
+        </div>
       </div>
-      <div class="ci-qty">
-        <button onclick="updateQty('${item.id}','${item.variant}',-1)" aria-label="Decrease">−</button>
-        <span>${item.qty}</span>
-        <button onclick="updateQty('${item.id}','${item.variant}',1)" aria-label="Increase">+</button>
-      </div>
+      <div class="ci-pr">$${(item.price / 100).toFixed(2)}</div>
       <button class="ci-rm" onclick="removeFromCart('${item.id}','${item.variant}')" aria-label="Remove item">×</button>
     </div>
   `).join('');
