@@ -32,7 +32,7 @@ export default async function handler(req, res) {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: 'OLO Site <noreply@olousa.com>',
+          from: 'OLO Site <noreply@typti.com>',
           to: ['info@typti.com'],
           subject: subjects[type] || subjects.general,
           text: `Type: ${type}\nEmail: ${email}\nNote: ${note}\n\nTimestamp: ${new Date().toISOString()}`,
