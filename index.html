@@ -584,7 +584,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 .faq-body-inner a:hover{border-color:var(--r);}
 
 /* ---- Sticky CTA ---- */
-#sticky-cta{position:fixed;top:var(--nh);left:0;right:0;z-index:900;background:#111;border-bottom:1px solid rgba(192,32,43,.3);padding:10px clamp(20px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:16px;transform:translateY(-100%);transition:transform .32s cubic-bezier(.4,0,.2,1);pointer-events:none;}
+#sticky-cta{position:fixed;top:var(--nh);left:0;right:0;z-index:290;background:#111;border-bottom:1px solid rgba(192,32,43,.3);padding:10px clamp(20px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:16px;transform:translateY(-100%);transition:transform .32s cubic-bezier(.4,0,.2,1);pointer-events:none;}
 #sticky-cta.vis{transform:translateY(0);pointer-events:all;}
 .scta-nm{font-family:'Jost',sans-serif;font-size:11px;font-weight:300;letter-spacing:.12em;color:rgba(250,250,248,.65);}
 .scta-nm strong{color:#FAFAF8;font-weight:700;}
@@ -663,7 +663,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 <div id="sticky-cta" aria-hidden="true">
   <span class="scta-nm">OLO — <strong>$199.99</strong> per racket, strung</span>
   <div class="scta-btns">
-    <button onclick="addDaVinciToCart()">da Vinci — Add to Cart</button>
+    <button id="scta-add-btn" onclick="heroAddToCart()">da Vinci — Add to Cart</button>
     <button class="scta-sec" onclick="addToCart('renoir','OLO Renoir Black',19999,'https://typti.com/images/shop/black-racket.webp')">Renoir</button>
   </div>
 </div>
@@ -687,7 +687,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
       <div class="hrule"></div>
       <p class="hp">Named after the masters. The da Vinci. The Renoir. The Monet — coming soon. Three rackets. One standard of precision, feel, and artistry.</p>
       <div class="hacts">
-        <button class="btn br" onclick="addDaVinciToCart()">Add to Cart — $199.99</button>
+        <button class="btn br" id="hero-add-btn" onclick="heroAddToCart()">Add to Cart — $199.99</button>
         <a href="#collection" class="btn bw">Explore Collection</a>
       </div>
       <div class="hrackets">
@@ -1567,8 +1567,23 @@ document.querySelectorAll('.hcw').forEach(btn => {
     // Sync to da Vinci section swatch so Add to Cart picks the right colorway
     const matchSw = document.querySelector(`.sw[data-src="${btn.dataset.src}"]`);
     if(matchSw) matchSw.click();
+    // Update button labels so Renoir Black swatch shows correct product name
+    const isRenoir = btn.dataset.nm === 'Renoir Black';
+    const heroBtn = document.getElementById('hero-add-btn');
+    const sctaBtn = document.getElementById('scta-add-btn');
+    if(heroBtn) heroBtn.textContent = isRenoir ? 'Add Renoir to Cart — $199.99' : 'Add to Cart — $199.99';
+    if(sctaBtn) sctaBtn.textContent = isRenoir ? 'Renoir — Add to Cart' : 'da Vinci — Add to Cart';
   });
 });
+
+function heroAddToCart() {
+  const activeHcw = document.querySelector('.hcw.on');
+  if(activeHcw && activeHcw.dataset.nm === 'Renoir Black') {
+    addToCart('renoir', 'OLO Renoir Black', 19999, 'https://typti.com/images/shop/black-racket.webp');
+  } else {
+    addDaVinciToCart();
+  }
+}
 
 /* ---- Collection strip swatches ---- */
 const sdv = document.getElementById('strip-dv');
