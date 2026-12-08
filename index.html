@@ -99,7 +99,7 @@
 /* ---- Preloader ---- */
 #pl { position:fixed; inset:0; background:var(--k); z-index:10000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; transition:opacity .5s var(--e), visibility .5s, transform .5s var(--e); }
 #pl.out { opacity:0; visibility:hidden; transform:scale(.92); }
-.pl-olo { font-family:var(--fd); font-size:clamp(52px,8vw,88px); font-weight:300; letter-spacing:.38em; color:var(--r); line-height:1; }
+.pl-olo { height:clamp(44px,7vw,72px); width:auto; }
 .pl-bar-wrap { width:120px; height:1px; background:rgba(255,255,255,.12); position:relative; overflow:hidden; }
 .pl-bar { position:absolute; inset:0; background:var(--r); transform:scaleX(0); transform-origin:left; animation:plbar 1.2s var(--e) forwards; }
 @keyframes plbar { to { transform:scaleX(1); } }
@@ -165,8 +165,8 @@ button{cursor:pointer;background:none;border:none;font-family:inherit;}
 nav{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(9,9,9,.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--s);}
 .nw{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px);height:var(--nh);display:flex;align-items:center;justify-content:space-between;gap:16px;}
 .nlogo{display:flex;flex-direction:column;line-height:1;text-decoration:none;gap:1px;}
-.nlt{font-family:var(--fd);font-size:26px;font-weight:300;letter-spacing:.32em;color:#fff;line-height:1;}
-.nls{font-family:var(--fu);font-size:6.5px;font-weight:700;letter-spacing:.5em;text-transform:uppercase;color:var(--r);margin-top:1px;}
+.nlogo-img{height:22px;width:auto;display:block;}
+.nls{font-family:var(--fu);font-size:6.5px;font-weight:700;letter-spacing:.5em;text-transform:uppercase;color:var(--r);margin-top:3px;}
 .nlinks{display:flex;align-items:center;gap:28px;list-style:none;}
 .nlinks a{font-family:var(--fu);font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--m);transition:color .2s;position:relative;padding-bottom:3px;}
 .nlinks a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--r);transform:scaleX(0);transition:transform .25s var(--e);}
@@ -480,7 +480,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 .ft-g{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px);display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:44px;margin-bottom:48px;}
 @media(max-width:980px){.ft-g{grid-template-columns:1fr 1fr;padding:0 24px;}.ft-g>div:first-child{grid-column:1 / -1;}}
 @media(max-width:580px){.ft-g{grid-template-columns:1fr 1fr;gap:28px;}}
-.ft-logo-txt{font-family:var(--fd);font-size:28px;font-weight:300;letter-spacing:.26em;color:#fff;line-height:1;}
+.ft-logo-img{height:30px;width:auto;display:block;margin-bottom:4px;}
 .ft-dom{font-family:var(--fu);font-size:7px;font-weight:700;letter-spacing:.44em;text-transform:uppercase;color:var(--r);margin-bottom:11px;display:block;}
 .ft-tl{font-family:var(--fu);font-size:11.5px;font-weight:300;color:var(--m);max-width:190px;line-height:1.65;margin-bottom:18px;}
 .ftsoc{display:flex;gap:5px;}
@@ -615,7 +615,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 
 <!-- Preloader -->
 <div id="pl" role="status" aria-label="Loading OLO">
-  <div class="pl-olo">OLO</div>
+  <img src="/images/olo-logo-white.webp" alt="OLO" class="pl-olo">
   <div class="pl-bar-wrap"><div class="pl-bar"></div></div>
 </div>
 
@@ -642,7 +642,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 <nav id="nav">
   <div class="nw">
     <a href="#hero" class="nlogo" aria-label="OLO home">
-      <span class="nlt">OLO</span>
+      <img src="/images/olo-logo-white.webp" alt="OLO" class="nlogo-img">
       <span class="nls">olousa.com</span>
     </a>
     <ul class="nlinks">
@@ -1371,7 +1371,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;back
 <footer>
   <div class="ft-g">
     <div class="ft-brand">
-      <div class="ft-logo-txt">OLO</div>
+      <img src="/images/olo-logo-white.webp" alt="OLO" class="ft-logo-img">
       <span class="ft-dom">olousa.com</span>
       <p class="ft-tl">Premium TYPTI equipment. Named after the masters. Built for those who play like one.</p>
       <div class="ftsoc">
